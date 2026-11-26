@@ -95,6 +95,23 @@ def main():
     } for r in selector.evaluation_results_])
     candidates.to_csv(config.CANDIDATES_PATH, index=False, encoding="utf-8-sig")
 
+    est = getattr(selector.best_model_, "best_estimator_", selector.best_model_)
+    if hasattr(est, "feature_importances_"):
+        vals = np.asarray(est.feature_importances_, dtype=float)
+    elif hasattr(est, "model") and hasattr(est.model, "coef_"):
+        vals = np.abs(np.asarray(est.model.coef_, dtype=float).ravel())[: len(bundle["feature_columns"])]
+    else:
+        vals = np.zeros(len(bundle["feature_columns"]), dtype=float)
+    total = vals.sum() or 1.0
+    fi_df = pd.DataFrame({
+        "Fecha_Ejecucion": run_ts,
+        "Modelo": selector.best_name_,
+        "Feature": bundle["feature_columns"],
+        "Importancia": vals / total,
+    }).sort_values("Importancia", ascending=False).reset_index(drop=True)
+    fi_df["Ranking"] = np.arange(1, len(fi_df) + 1)
+    fi_df.to_csv(config.FEATURE_IMPORTANCE_PATH, index=False, encoding="utf-8-sig")
+
     print(f"Modelo ganador: {selector.best_name_}")
     print(metrics[["Conjunto", "N_Registros", "R2", "RMSE", "MAE", "WAPE_Pct"]].to_string(index=False))
     print(f"Modelo:       {config.MODEL_PATH}")

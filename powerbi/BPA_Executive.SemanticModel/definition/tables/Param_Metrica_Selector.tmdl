@@ -1,0 +1,45 @@
+table Param_Metrica_Selector
+	lineageTag: 2e827ae4-c6e9-43ac-bb51-2d4c4b5d807f
+
+	column 'Param_Metrica_Selector Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a42352c0-11de-4b4a-9105-0dc6166af3e2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	column 'Param_Metrica_Selector Fields'
+		dataType: string
+		isHidden
+		lineageTag: a9be8543-9ff2-4d33-82e5-8888dd86601e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Param_Metrica_Selector Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column Param_Metrica_Selector
+		dataType: string
+		lineageTag: 36337240-7999-4fca-914a-768640eef77d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Param_Metrica_Selector Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Param_Metrica_Selector Fields'
+
+	partition Param_Metrica_Selector = calculated
+		mode: import
+		source =
+				{
+				    ("Producción Real (t)", NAMEOF('Tabla_Medidas'[Produccion Real (t)]), 0),
+				    ("Producción Predicha (t)", NAMEOF('Tabla_Medidas'[Produccion Predicha (t)]), 1),
+				    ("WAPE %", NAMEOF('Tabla_Medidas'[WAPE %]), 2),
+				    ("Error Absoluto (t)", NAMEOF('Tabla_Medidas'[Error Absoluto (t)]), 3)
+				}
+

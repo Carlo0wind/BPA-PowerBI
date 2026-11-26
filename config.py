@@ -33,6 +33,7 @@ MODEL_PATH = MODELS_DIR / "model.joblib"
 PREDICTIONS_PATH = OUTPUTS_DIR / "predictions.csv"
 METRICS_PATH = OUTPUTS_DIR / "model_metrics.csv"
 CANDIDATES_PATH = OUTPUTS_DIR / "model_candidates.csv"
+FEATURE_IMPORTANCE_PATH = OUTPUTS_DIR / "feature_importance.csv"
 
 # Parámetros del modelo (idénticos a los del notebook)
 TARGET_COL = "Produccion (t)"

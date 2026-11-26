@@ -1,0 +1,112 @@
+table Fact_Predicciones
+	lineageTag: e85b2a2c-69fd-51e0-8eae-d6897d0c8749
+
+	column Pais
+		dataType: string
+		lineageTag: 86e726f7-288d-57a1-9bc3-e487dcc364e5
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: a92abe34-eecd-509a-8cb0-2cedcc135d8d
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cultivo
+		dataType: string
+		lineageTag: f056c183-8c38-52ae-95bc-1212c6b0ed4b
+		summarizeBy: none
+		sourceColumn: Cultivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produccion_Real_t
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3e5521b1-a00a-59cf-9ed1-1165a717a585
+		summarizeBy: sum
+		sourceColumn: Produccion_Real_t
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produccion_Predicha_t
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 30ca2f95-8f05-5c96-9668-cc08914a57ee
+		summarizeBy: sum
+		sourceColumn: Produccion_Predicha_t
+
+		annotation SummarizationSetBy = Automatic
+
+	column Error_t
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ab7811a0-1eb4-5daa-8b48-025af5cb591b
+		summarizeBy: sum
+		sourceColumn: Error_t
+
+		annotation SummarizationSetBy = Automatic
+
+	column Error_Abs_t
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eaa12682-ab51-58ba-9073-bb8d1124a205
+		summarizeBy: sum
+		sourceColumn: Error_Abs_t
+
+		annotation SummarizationSetBy = Automatic
+
+	column Error_Pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: e1ef080e-5713-5171-8332-4d7d8e1720be
+		summarizeBy: average
+		sourceColumn: Error_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conjunto_Seleccion
+		dataType: string
+		lineageTag: 61a3c56b-357b-5b94-8db5-eee029d6b283
+		summarizeBy: none
+		sourceColumn: Conjunto_Seleccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha_Ejecucion
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 1f8a2406-62da-5966-97cf-36ee9f5ca56c
+		summarizeBy: none
+		sourceColumn: Fecha_Ejecucion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Predicciones = m
+		mode: import
+		source =
+				let
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+					SinGrupo = Table.RemoveColumns(Encabezados, {"Grupo"}),
+					Tipos = Table.TransformColumnTypes(SinGrupo, {
+						{"Pais", type text},
+						{"Anio", Int64.Type},
+						{"Cultivo", type text},
+						{"Produccion_Real_t", type number},
+						{"Produccion_Predicha_t", type number},
+						{"Error_t", type number},
+						{"Error_Abs_t", type number},
+						{"Error_Pct", type number},
+						{"Conjunto_Seleccion", type text},
+						{"Fecha_Ejecucion", type datetime}
+					}, "en-US")
+				in
+					Tipos
+

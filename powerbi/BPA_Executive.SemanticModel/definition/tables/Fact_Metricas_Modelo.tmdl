@@ -1,0 +1,101 @@
+table Fact_Metricas_Modelo
+	lineageTag: ef81bae1-e33c-52de-b7a5-79c7698a05ad
+
+	column Fecha_Ejecucion
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 660b196f-08cf-5494-ab3a-d2683d432cd0
+		summarizeBy: none
+		sourceColumn: Fecha_Ejecucion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: 78c709b1-1b3c-5245-b862-5e8584418a52
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parametros
+		dataType: string
+		lineageTag: 017d327e-f02c-5b13-8744-d8c6cdd169ce
+		summarizeBy: none
+		sourceColumn: Parametros
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conjunto
+		dataType: string
+		lineageTag: faea7d49-f5a6-58b5-a7d7-478255c1e1e1
+		summarizeBy: none
+		sourceColumn: Conjunto
+
+		annotation SummarizationSetBy = Automatic
+
+	column N_Registros
+		dataType: int64
+		formatString: #,0
+		lineageTag: 61b284c0-a524-59e8-81bf-c2e3b2bc3ce9
+		summarizeBy: none
+		sourceColumn: N_Registros
+
+		annotation SummarizationSetBy = Automatic
+
+	column R2
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 3fbb8063-e94b-5527-a506-b1cf439f4ab2
+		summarizeBy: none
+		sourceColumn: R2
+
+		annotation SummarizationSetBy = Automatic
+
+	column RMSE
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bc919f4f-1594-5d47-b0a1-c8fdedeeb4e1
+		summarizeBy: none
+		sourceColumn: RMSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAE
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8d28ef5f-60ca-5ac4-845e-1e4a183fbca3
+		summarizeBy: none
+		sourceColumn: MAE
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAPE_Pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4746315e-f9fb-5243-a88f-8eb0ff05efed
+		summarizeBy: none
+		sourceColumn: WAPE_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Metricas_Modelo = m
+		mode: import
+		source =
+				let
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\outputs\model_metrics.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+					Tipos = Table.TransformColumnTypes(Encabezados, {
+						{"Fecha_Ejecucion", type datetime},
+						{"Modelo", type text},
+						{"Parametros", type text},
+						{"Conjunto", type text},
+						{"N_Registros", Int64.Type},
+						{"R2", type number},
+						{"RMSE", type number},
+						{"MAE", type number},
+						{"WAPE_Pct", type number}
+					}, "en-US")
+				in
+					Tipos
+

@@ -1,0 +1,16 @@
+table Param_Var_Insumos
+	lineageTag: 76473621-fd01-5416-91d9-85cfd3652461
+
+	column Var_Insumos
+		dataType: double
+		formatString: 0%
+		lineageTag: 2b33f9bb-724b-53b0-8bbe-5729f1414bde
+		summarizeBy: none
+		sourceColumn: [Var_Insumos]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Param_Var_Insumos = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(-0.30, 0.30, 0.05), "Var_Insumos", ROUND([Value], 2))
+

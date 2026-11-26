@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "bm_vista_ejecutiva"
+    },
+    {
+      "name": "bm_calidad_modelo"
+    },
+    {
+      "name": "bm_solo_validacion"
+    },
+    {
+      "name": "bm_vista_completa"
+    },
+    {
+      "name": "bm_escenarios_futuros"
+    }
+  ]
+}

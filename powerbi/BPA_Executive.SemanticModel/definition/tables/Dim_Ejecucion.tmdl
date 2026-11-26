@@ -1,0 +1,23 @@
+table Dim_Ejecucion
+	lineageTag: a051fde9-9c83-5935-932c-8d60953ca046
+
+	column Fecha_Ejecucion
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 3d619015-3b69-59ac-9b2a-72447fae5eae
+		summarizeBy: none
+		sourceColumn: Fecha_Ejecucion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Ejecucion = m
+		mode: import
+		source =
+				let
+					P = Table.SelectColumns(Table.PromoteHeaders(Csv.Document(File.Contents(pRutaProyecto & "\outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]), {"Fecha_Ejecucion"}),
+					M = Table.SelectColumns(Table.PromoteHeaders(Csv.Document(File.Contents(pRutaProyecto & "\outputs\model_metrics.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]), {"Fecha_Ejecucion"}),
+					Unido = Table.Distinct(Table.Combine({P, M})),
+					Tipos = Table.TransformColumnTypes(Unido, {{"Fecha_Ejecucion", type datetime}}, "en-US")
+				in
+					Tipos
+

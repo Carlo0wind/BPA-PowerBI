@@ -4,3 +4,10 @@ __pycache__/
 .ipynb_checkpoints/
 copy/
 
+# Power BI Project (PBIP) local/session artifacts
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+**/.pbi/unappliedChanges.json
+
+
