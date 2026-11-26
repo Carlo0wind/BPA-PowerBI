@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "dt_line",
   "position": {
-    "x": 100,
+    "x": 108,
     "y": 182,
     "z": 400,
     "height": 250,
-    "width": 1168,
+    "width": 1160,
     "tabOrder": 400
   },
   "visual": {
@@ -95,7 +95,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2744'"
+                      "Value": "'#171C23'"
                     }
                   }
                 }
@@ -113,7 +113,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0D7C66'"
+                      "Value": "'#1E7A56'"
                     }
                   }
                 }
@@ -173,7 +173,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#DCE1E8'"
                     }
                   }
                 }
@@ -238,7 +238,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2744'"
+                      "Value": "'#171C23'"
                     }
                   }
                 }
@@ -290,7 +290,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2744'"
+                      "Value": "'#171C23'"
                     }
                   }
                 }

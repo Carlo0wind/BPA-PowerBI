@@ -6,7 +6,7 @@
   "height": 210,
   "width": 320,
   "pageBinding": {
-    "name": "b9ebfe28-606a-59e5-b67f-cd6e2e07fc07",
+    "name": "461aba89-6190-5f6c-bfa6-bcd40a24fce1",
     "type": "Tooltip",
     "parameters": []
   },
@@ -19,7 +19,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F6F9'"
+                    "Value": "'#F4F5F7'"
                   }
                 }
               }
@@ -54,7 +54,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#0F2744'"
+                    "Value": "'#171C23'"
                   }
                 }
               }
@@ -72,7 +72,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#E2E8F0'"
+                    "Value": "'#DCE1E8'"
                   }
                 }
               }

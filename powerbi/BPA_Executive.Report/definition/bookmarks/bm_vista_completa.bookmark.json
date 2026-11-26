@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Vista Completa (Todos)",
   "name": "bm_vista_completa",
   "options": {
@@ -7,9 +7,9 @@
   },
   "explorationState": {
     "version": "1.0",
-    "activeSection": "p02_model",
+    "activeSection": "p03_model",
     "sections": {
-      "p02_model": {
+      "p03_model": {
         "visualContainers": {}
       }
     }

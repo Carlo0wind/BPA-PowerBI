@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "dt_tbl",
   "position": {
-    "x": 100,
+    "x": 108,
     "y": 442,
     "z": 401,
     "height": 266,
-    "width": 1168,
+    "width": 1160,
     "tabOrder": 401
   },
   "visual": {
@@ -175,7 +175,7 @@
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'#E6F4F1'"
+                                "Value": "'#E7F5EE'"
                               }
                             },
                             "value": {
@@ -283,7 +283,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#DCE1E8'"
                     }
                   }
                 }
@@ -348,7 +348,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2744'"
+                      "Value": "'#171C23'"
                     }
                   }
                 }
@@ -400,7 +400,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2744'"
+                      "Value": "'#171C23'"
                     }
                   }
                 }

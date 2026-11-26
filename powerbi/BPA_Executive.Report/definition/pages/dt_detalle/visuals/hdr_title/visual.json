@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "hdr_title",
   "position": {
-    "x": 100,
-    "y": 6,
+    "x": 110,
+    "y": 11,
     "z": 110,
-    "height": 38,
-    "width": 646,
+    "height": 30,
+    "width": 636,
     "tabOrder": 110
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "Detalle Drill-Through — Cultivo / País",
                     "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "14pt",
+                      "fontFamily": "Georgia",
+                      "fontSize": "12pt",
                       "fontWeight": "bold",
-                      "color": "#0F2744"
+                      "color": "#171C23"
                     }
                   }
                 ],
@@ -56,6 +56,13 @@
                   }
                 }
               }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
             }
           }
         }
@@ -75,7 +82,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#DCE1E8'"
                     }
                   }
                 }
@@ -84,7 +91,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "8D"
                 }
               }
             }
@@ -111,14 +118,14 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "2D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "2D"
                 }
               }
             }
