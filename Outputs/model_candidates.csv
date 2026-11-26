@@ -1,0 +1,18 @@
+﻿Fecha_Ejecucion,Modelo,R2,RMSE,R2_En_Rango_078_095,Seleccionado,Parametros
+2026-11-25 01:52:38,StandardLinearModel(transformation=linear),0.27456276997467943,32550393.980040602,False,False,"{'model_type': 'standard', 'transformation': 'linear'}"
+2026-11-25 01:52:38,StandardLinearModel(transformation=log),-1927.7654524508584,1678402194.3874302,False,False,"{'model_type': 'standard', 'transformation': 'log'}"
+2026-11-25 01:52:38,StandardLinearModel(transformation=sqrt),0.20770090580000145,34017383.735563606,False,False,"{'model_type': 'standard', 'transformation': 'sqrt'}"
+2026-11-25 01:52:38,StandardLinearModel(transformation=yeo-johnson),-55.316362269278926,286796354.3329761,False,False,"{'model_type': 'standard', 'transformation': 'yeo-johnson'}"
+2026-11-25 01:52:38,"AdvancedRegressionModel(polynomial, degree=2, transformation=linear)",-1.3860670592452151,59033380.30004989,False,False,"{'model_type': 'polynomial', 'transformation': 'linear', 'degree': 2}"
+2026-11-25 01:52:38,"AdvancedRegressionModel(polynomial, degree=3, transformation=linear)",-166.59073031969135,494744900.1559758,False,False,"{'model_type': 'polynomial', 'transformation': 'linear', 'degree': 3}"
+2026-11-25 01:52:38,"AdvancedRegressionModel(polynomial, degree=2, transformation=log)",-8.778919918621698e+28,1.1323400627163756e+22,False,False,"{'model_type': 'polynomial', 'transformation': 'log', 'degree': 2}"
+2026-11-25 01:52:38,"AdvancedRegressionModel(polynomial, degree=2, transformation=sqrt)",-15.878148764689676,157006898.49385342,False,False,"{'model_type': 'polynomial', 'transformation': 'sqrt', 'degree': 2}"
+2026-11-25 01:52:38,"AdvancedRegressionModel(polynomial, degree=3, transformation=sqrt)",-426729.09423583635,24965080181.820152,False,False,"{'model_type': 'polynomial', 'transformation': 'sqrt', 'degree': 3}"
+2026-11-25 01:52:38,"AdvancedRegressionModel(polynomial, degree=2, transformation=yeo-johnson)",-267038429704590.9,624515486306642.1,False,False,"{'model_type': 'polynomial', 'transformation': 'yeo-johnson', 'degree': 2}"
+2026-11-25 01:52:38,"AdvancedRegressionModel(polynomial, degree=3, transformation=yeo-johnson)",-7.097565089096268e+71,3.219667482600285e+43,False,False,"{'model_type': 'polynomial', 'transformation': 'yeo-johnson', 'degree': 3}"
+2026-11-25 01:52:38,DecisionTreeRegressor (Arbol de Decision),0.9065680160089316,11681647.981481504,True,True,"{'model_type': 'decision_tree', 'max_depth': 10}"
+2026-11-25 01:52:38,DecisionTreeRegressor (Tuned),0.7676840524897041,18420263.61173295,False,False,"{'model_type': 'decision_tree_tuned', 'criterion': 'squared_error', 'max_depth': 7, 'max_features': None, 'min_impurity_decrease': np.float64(0.00917173949330819), 'min_samples_leaf': 8, 'min_samples_split': 8}"
+2026-11-25 01:52:38,RandomForestRegressor (No Lineal),0.8634763738574834,14120830.398189124,True,False,{'model_type': 'rf'}
+2026-11-25 01:52:38,RandomForestRegressor (Tuned),0.7909250726367434,17474602.548571035,True,False,"{'model_type': 'rf_tuned', 'criterion': 'squared_error', 'max_depth': 14, 'max_features': 0.7, 'min_impurity_decrease': np.float64(0.014607232426760909), 'min_samples_leaf': 3, 'min_samples_split': 13, 'n_estimators': 154}"
+2026-11-25 01:52:38,XGBoostRegressor (Gradient Boosting),0.7943806849942198,17329589.822516304,True,False,{'model_type': 'xgb'}
+2026-11-25 01:52:38,XGBoostRegressor (Tuned),0.8051146759103205,16871197.025817607,True,False,"{'model_type': 'xgb_tuned', 'colsample_bytree': np.float64(0.9754210836063001), 'learning_rate': np.float64(0.010225842093894155), 'max_depth': 7, 'n_estimators': 260, 'reg_alpha': np.float64(0.3042422429595377), 'reg_lambda': np.float64(1.5495128632644757), 'subsample': np.float64(0.7727780074568463)}"
