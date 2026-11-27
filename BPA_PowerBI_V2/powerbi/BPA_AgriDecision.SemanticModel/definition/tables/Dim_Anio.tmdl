@@ -1,0 +1,48 @@
+table Dim_Anio
+	lineageTag: 6c673ac7-bb3d-56e1-bae6-689fc0cb7a8c
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ca9c900-8426-5a43-852e-35196ce964e6
+		summarizeBy: none
+		sourceColumn: [Anio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha_Inicio_Anio
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5e27ea22-bf91-55b2-9a9f-4aa8dd47b89d
+		summarizeBy: none
+		sourceColumn: [Fecha_Inicio_Anio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Decada
+		dataType: string
+		lineageTag: 5d9db648-c507-58b5-b617-9c2dae322653
+		summarizeBy: none
+		sourceColumn: [Decada]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo_Analisis
+		dataType: string
+		lineageTag: 804420a8-c298-562e-9c55-9628c27e3231
+		summarizeBy: none
+		sourceColumn: [Periodo_Analisis]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Anio = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+					GENERATESERIES(2002, 2024, 1),
+					"Anio", [Value],
+					"Fecha_Inicio_Anio", DATE([Value], 1, 1),
+					"Decada", FORMAT(INT([Value] / 10) * 10, "0000") & "s",
+					"Periodo_Analisis", IF([Value] >= 2020, "Reciente (2020-2024)", "Histórico (2002-2019)")
+				)
+

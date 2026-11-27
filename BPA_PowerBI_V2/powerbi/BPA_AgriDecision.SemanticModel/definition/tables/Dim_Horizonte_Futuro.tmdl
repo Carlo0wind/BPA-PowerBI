@@ -1,0 +1,16 @@
+table Dim_Horizonte_Futuro
+	lineageTag: cfa9c398-b418-5c40-bce2-09674f1f380c
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b0d019e-12c7-5640-8c00-ae8569b95347
+		summarizeBy: none
+		sourceColumn: [Anio]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Horizonte_Futuro = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(2025, 2030, 1), "Anio", [Value])
+

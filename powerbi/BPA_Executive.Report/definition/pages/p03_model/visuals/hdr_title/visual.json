@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "hdr_title",
   "position": {
     "x": 110,
@@ -21,14 +21,13 @@
                   {
                     "value": "03 | Fase 3: Modelización ML & Benchmark (17 Candidatos)",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Georgia",
                       "fontSize": "12pt",
-                      "fontWeight": "bold",
-                      "color": "#171C23"
+                      "color": "#171c23"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

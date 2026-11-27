@@ -1,0 +1,10 @@
+table Dim_Comparacion_Target
+
+	column Target
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Target
+
+	partition Dim_Comparacion_Target = m
+		mode: import
+		source = #table(type table [Target = text], { {"Original"}, {"Log"}, {"Raíz"}, {"Yeo-Johnson"} })

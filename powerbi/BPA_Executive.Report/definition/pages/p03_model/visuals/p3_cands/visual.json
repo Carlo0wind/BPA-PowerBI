@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "p3_cands",
   "position": {
-    "x": 810,
-    "y": 90,
+    "x": 810.21276595744689,
+    "y": 92.401215805471125,
     "z": 306,
     "height": 82,
     "width": 224,
@@ -448,5 +448,23 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a87ff8c2c3d68dc7e990",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tabla_Medidas"
+              }
+            },
+            "Property": "Candidatos en Rango Valido"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

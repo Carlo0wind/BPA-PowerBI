@@ -1,0 +1,352 @@
+/// Una fila por configuracion intentada en la salida maestra; nunca por fold o iteracion de tuning.
+table Fact_Comparacion
+
+	column Experimento
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Experimento
+
+	column Modelo
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Modelo
+
+	column Etiqueta
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Etiqueta
+
+	column Familia
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Familia
+
+	column Variante
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Variante
+
+	column Target
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Target
+
+	column Version
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Version
+
+	column R2
+		dataType: double
+		formatString: 0.0000
+		summarizeBy: none
+		sourceColumn: R2
+
+	column RMSE
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: RMSE
+
+	column Finalista
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: Finalista
+
+	column Seleccionado
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: Seleccionado
+
+	column Serie
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Serie
+
+	column Estado
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Estado
+
+	column Parametros
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Parametros
+
+	column Fuente
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Fuente
+
+	/// R2 del hold-out aleatorio de seleccion; maximo en una celda con varias configuraciones.
+	measure 'Comp R2' = ```
+			MAX ( 'Fact_Comparacion'[R2] )
+			```
+		formatString: 0.0000
+		displayFolder: 05_Comparacion
+
+	/// RMSE del mismo hold-out en toneladas originales; minimo en celdas multiples.
+	measure 'Comp RMSE' = ```
+			MIN ( 'Fact_Comparacion'[RMSE] )
+			```
+		formatString: #,0.00
+		displayFolder: 05_Comparacion
+
+	/// Metrica seleccionada; solo se ofrecen las publicadas bajo el mismo protocolo.
+	measure 'Comp Metrica' = ```
+			SELECTEDVALUE ( 'Param_Comparacion_Metrica'[Valor], "R2" )
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// Valor numerico de la metrica elegida, sin recortar R2 negativos.
+	measure 'Comp Valor' = ```
+			SWITCH ( [Comp Metrica], "R2", [Comp R2], "RMSE (t)", [Comp RMSE] )
+			```
+		formatString: #,0.0000
+		displayFolder: 05_Comparacion
+
+	/// Configuraciones intentadas, incluidos fallos; no cuenta folds.
+	measure 'Comp Intentos' = ```
+			CALCULATE ( COUNTROWS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ) )
+			```
+		formatString: 0
+		displayFolder: 05_Comparacion
+
+	/// Configuraciones con metricas publicadas; mantiene visible el universo al explorar.
+	measure 'Comp Experimentos' = ```
+			CALCULATE ( COUNT ( 'Fact_Comparacion'[R2] ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ) )
+			```
+		formatString: 0
+		displayFolder: 05_Comparacion
+
+	/// Familias distintas, sin confundir grados ni versiones con algoritmos nuevos.
+	measure 'Comp Familias' = ```
+			CALCULATE ( DISTINCTCOUNT ( 'Fact_Comparacion'[Familia] ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ) )
+			```
+		formatString: 0
+		displayFolder: 05_Comparacion
+
+	/// Familias con alguna configuracion dentro del rango del notebook [0.78, 0.95].
+	measure 'Comp Finalistas' = ```
+			CALCULATE ( DISTINCTCOUNT ( 'Fact_Comparacion'[Familia] ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Finalista] = TRUE () )
+			```
+		formatString: 0
+		displayFolder: 05_Comparacion
+
+	/// Modelos con R2 dentro del rango valido del notebook [0.78, 0.95], diferente de la meta empresarial 0.80.
+	measure 'Comp Config Finalistas' = ```
+			CALCULATE ( COUNTROWS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Finalista] = TRUE () )
+			```
+		formatString: 0
+		displayFolder: 05_Comparacion
+
+	/// Modelos con metricas cuyo R2 quedo fuera del rango valido [0.78, 0.95]; no incluye el fallo sin metricas.
+	measure 'Comp Descartados' = ```
+			[Comp Experimentos] - [Comp Config Finalistas]
+			```
+		formatString: 0
+		displayFolder: 05_Comparacion
+
+	/// Configuraciones finales optimizadas; excluye ajustes internos de busqueda.
+	measure 'Comp Optimizadas' = ```
+			CALCULATE ( COUNTROWS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Version] = "Optimizado" )
+			```
+		formatString: 0
+		displayFolder: 05_Comparacion
+
+	/// Mejor R2 publicado en el protocolo comparable de la salida maestra.
+	measure 'Comp Mejor R2' = ```
+			CALCULATE ( [Comp R2], REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ) )
+			```
+		formatString: 0.0000
+		displayFolder: 05_Comparacion
+
+	/// Modelo seleccionado por el notebook; permanece visible aun al filtrar otras alternativas.
+	measure 'Comp Elegido' = ```
+			CALCULATE (
+			    SELECTEDVALUE ( 'Fact_Comparacion'[Variante] ) & " | " & SELECTEDVALUE ( 'Fact_Comparacion'[Version] ),
+			    REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ),
+			    REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Seleccionado] = TRUE ()
+			)
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// RMSE en toneladas del ganador, del mismo hold-out que su R2.
+	measure 'Comp Ganador RMSE' = ```
+			CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Seleccionado] = TRUE () )
+			```
+		formatString: #,0.00
+		displayFolder: 05_Comparacion
+
+	/// Identificacion y metricas del elegido, independientes de filtros de exploracion.
+	measure 'Comp Panel' = ```
+			[Comp Elegido] & " | R2 " & FORMAT ( [Comp Mejor R2], "0.0000", "en-US" ) & " | RMSE " & FORMAT ( [Comp Ganador RMSE] / 1000000, "0.00", "en-US" ) & " Mt"
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// Mejor resultado por celda: max R2 o min RMSE. Ausencia no es cero; un fallo se distingue de no evaluado.
+	measure 'Comp Celda' = ```
+			IF (
+			    ISBLANK ( [Comp Valor] ),
+			    IF ( COUNTROWS ( 'Fact_Comparacion' ) > 0, "Fallo sin metricas", "No evaluado" ),
+			    FORMAT (
+			        [Comp Valor],
+			        IF ( ABS ( [Comp Valor] ) >= 1000000000, "0.00E+00", IF ( [Comp Metrica] = "R2", "0.0000", "#,0.00" ) ),
+			        "en-US"
+			    )
+			)
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// Intensidad por posicion competitiva; mayor R2 o menor RMSE obtiene verde. Neutro para ausencia.
+	measure 'Comp Celda Color' = ```
+			VAR _value = [Comp Valor]
+			VAR _peers = ADDCOLUMNS (
+			    CALCULATETABLE ( 'Fact_Comparacion', ALLSELECTED ( 'Dim_Comparacion_Variante' ), ALLSELECTED ( 'Dim_Comparacion_Target' ) ),
+			    "@Score", IF ( [Comp Metrica] = "R2", 'Fact_Comparacion'[R2], -'Fact_Comparacion'[RMSE] )
+			)
+			VAR _score = IF ( [Comp Metrica] = "R2", _value, -_value )
+			VAR _rank = COUNTROWS ( FILTER ( _peers, NOT ISBLANK ( 'Fact_Comparacion'[R2] ) && [@Score] > _score ) )
+			RETURN IF ( ISBLANK ( _value ), "#F4F7F5", SWITCH ( TRUE (), _rank < 3, "#B3CEB5", _rank < 6, "#F4DDA6", "#F2C9C9" ) )
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// Configuraciones reales de la celda/punto; no mezcla hiperparametros de otra ejecucion.
+	measure 'Comp Detalle' = ```
+			CONCATENATEX (
+			    'Fact_Comparacion',
+			    'Fact_Comparacion'[Etiqueta] & " | " & 'Fact_Comparacion'[Estado] & " | " & 'Fact_Comparacion'[Parametros],
+			    UNICHAR ( 10 ), 'Fact_Comparacion'[Experimento], ASC
+			)
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// R2 tal como lo publica el notebook; extremos en notacion cientifica para que se puedan leer.
+	measure 'Comp R2 Texto' = ```
+			VAR _r2 = [Comp R2]
+			RETURN IF ( NOT ISBLANK ( _r2 ), FORMAT ( _r2, IF ( ABS ( _r2 ) >= 1000000, "0.00E+00", "0.0000" ), "en-US" ) )
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// RMSE en millones de toneladas (Mt); errores extremos en toneladas con notacion cientifica.
+	measure 'Comp RMSE Texto' = ```
+			VAR _rmse = [Comp RMSE]
+			RETURN IF (
+			    NOT ISBLANK ( _rmse ),
+			    IF ( _rmse >= 1000000000000, FORMAT ( _rmse, "0.00E+00", "en-US" ) & " t", FORMAT ( _rmse / 1000000, "#,0.00", "en-US" ) & " Mt" )
+			)
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// Estado del notebook: valido si R2 esta en [0.78, 0.95]; el elegido es el mayor R2 valido.
+	measure 'Comp Estado' = ```
+			IF (
+			    NOT ISBLANK ( [Comp R2] ),
+			    IF (
+			        SELECTEDVALUE ( 'Fact_Comparacion'[Seleccionado], FALSE () ), "✔ Elegido · válido",
+			        IF ( SELECTEDVALUE ( 'Fact_Comparacion'[Finalista], FALSE () ), "Válido [0.78, 0.95]", "Inválido" )
+			    )
+			)
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// Fondo de fila: verde intenso elegido, verde claro validos, rojo claro invalidos.
+	measure 'Comp Estado Color' = ```
+			IF (
+			    SELECTEDVALUE ( 'Fact_Comparacion'[Seleccionado], FALSE () ), "#B3CEB5",
+			    IF ( SELECTEDVALUE ( 'Fact_Comparacion'[Finalista], FALSE () ), "#E6F1E8", "#F7E1E1" )
+			)
+			```
+		formatString: @
+		displayFolder: 05_Comparacion
+
+	/// R2 base; el grafico de tuning compara las dos versiones independientemente del segmentador de version.
+	measure 'Comp R2 Base' = ```
+			CALCULATE ( [Comp R2], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Base" )
+			```
+		formatString: 0.0000
+		displayFolder: 05_Comparacion
+
+	/// R2 optimizado sobre exactamente el mismo hold-out.
+	measure 'Comp R2 Optimizado' = ```
+			CALCULATE ( [Comp R2], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Optimizado" )
+			```
+		formatString: 0.0000
+		displayFolder: 05_Comparacion
+
+	/// Diferencia absoluta optimizado menos base; no es porcentaje relativo.
+	measure 'Comp Delta R2' = ```
+			IF ( NOT ISBLANK ( [Comp R2 Base] ) && NOT ISBLANK ( [Comp R2 Optimizado] ), [Comp R2 Optimizado] - [Comp R2 Base] )
+			```
+		formatString: +0.0000;-0.0000;0.0000
+		displayFolder: 05_Comparacion
+
+	/// Cambio RMSE en toneladas; negativo implica mejora. No se calculan errores no publicados.
+	measure 'Comp Delta RMSE' = ```
+			VAR _base = CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Base" )
+			VAR _tuned = CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Optimizado" )
+			RETURN IF ( NOT ISBLANK ( _base ) && NOT ISBLANK ( _tuned ), _tuned - _base )
+			```
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: 05_Comparacion
+
+	/// RMSE base en millones de toneladas, mismo hold-out.
+	measure 'Comp RMSE Base Mt' = ```
+			CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Base" ) / 1000000
+			```
+		formatString: 0.00
+		displayFolder: 05_Comparacion
+
+	/// RMSE optimizado en millones de toneladas, mismo hold-out.
+	measure 'Comp RMSE Optimizado Mt' = ```
+			CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Optimizado" ) / 1000000
+			```
+		formatString: 0.00
+		displayFolder: 05_Comparacion
+
+	/// Solo familias con resultado base y optimizado sobre el mismo protocolo.
+	measure 'Comp Tiene Par' = ```
+			IF ( NOT ISBLANK ( [Comp R2 Base] ) && NOT ISBLANK ( [Comp R2 Optimizado] ), 1, 0 )
+			```
+		formatString: 0
+		displayFolder: 05_Comparacion
+
+	partition Fact_Comparacion = m
+		mode: import
+		source = ```
+			let
+			    Source = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\comparison_experiments.csv"), [Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Types = Table.TransformColumnTypes(Headers, {
+			{"Experimento", type text},
+{"Modelo", type text},
+{"Etiqueta", type text},
+{"Familia", type text},
+{"Variante", type text},
+{"Target", type text},
+{"Version", type text},
+{"R2", type number},
+{"RMSE", type number},
+{"Finalista", type logical},
+{"Seleccionado", type logical},
+{"Serie", type text},
+{"Estado", type text},
+{"Parametros", type text},
+{"Fuente", type text}
+			    }, "en-US")
+			in
+			    Types
+			```

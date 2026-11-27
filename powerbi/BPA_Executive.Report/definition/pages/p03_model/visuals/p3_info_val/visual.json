@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "p3_info_val",
   "position": {
     "x": 1044,
@@ -23,12 +23,10 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "7.4pt",
-                      "fontWeight": "normal",
-                      "color": "#5B6573"
+                      "color": "#5b6573"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
                 "textRuns": [
@@ -37,12 +35,10 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "7.4pt",
-                      "fontWeight": "normal",
-                      "color": "#5B6573"
+                      "color": "#5b6573"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

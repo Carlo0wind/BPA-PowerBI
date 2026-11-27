@@ -1,4 +1,4 @@
-expression pRutaProyecto = "C:\Users\cgarciti\projects\BPA-20261125T054135Z-1-001\BPA" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression pRutaProyecto = "C:\Users\drago\OneDrive - Universidad Peruana de Ciencias\2026-02\BPA\2_Evaluaciones\TF_Trabajo_Final\BPA-PowerBI" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 87f9a348-0a0b-5c78-acc2-db31d65921a3
 
 	annotation PBI_ResultType = Text

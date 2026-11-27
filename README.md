@@ -113,6 +113,20 @@ Archivos generados:
 - `Conjunto_Seleccion`: `Validacion` = filas apartadas (20 %, `random_state=42`) para elegir el modelo; `Entrenamiento` = resto.
 - Importante: igual que en el notebook, el modelo ganador se reentrena con el 100 % de los datos, por lo que las predicciones son *in-sample*. La métrica honesta es `Validacion_holdout_seleccion` en `model_metrics.csv`.
 
+## App de predicción (Streamlit)
+
+```bash
+streamlit run app_streamlit.py
+```
+
+Abre en `http://localhost:8501` con el estilo AgriDecide (tema en `.streamlit/config.toml`). Requiere haber ejecutado `train.py` (usa `models/model.joblib` y los datasets de `outputs/`).
+
+- **Predicción individual:** elige país, cultivo y año base; ajusta área e insumos y compara con lo real. Muestra la confiabilidad del país (WAPE de validación), alerta si un valor sale del rango histórico del cultivo y grafica la sensibilidad (−20 % a +20 %) para evidenciar la respuesta escalonada del árbol.
+- **Predicción por lote:** sube un CSV con las 12 features (hay plantilla descargable); las filas inválidas se marcan sin detener el proceso.
+- **Desempeño del modelo** y **Límites de uso.** El WAPE por país se calcula con una copia del modelo reentrenada sin el 20 % de validación, por lo que no depende de `predictions.csv`.
+
+`app_prod.py` (API REST + UI HTML) sigue disponible sin cambios.
+
 ---
 
 ## Abrir y ejecutar el dashboard en Power BI Desktop

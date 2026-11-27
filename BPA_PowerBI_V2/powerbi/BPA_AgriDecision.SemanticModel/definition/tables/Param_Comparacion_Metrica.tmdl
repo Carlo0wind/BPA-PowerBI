@@ -1,0 +1,17 @@
+table Param_Comparacion_Metrica
+
+	column Valor
+		sortByColumn: Orden
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Valor
+
+	column Orden
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Orden
+
+	partition Param_Comparacion_Metrica = m
+		mode: import
+		source = #table(type table [Valor = text, Orden = Int64.Type], { { "R2", 0 }, { "RMSE (t)", 1 } })

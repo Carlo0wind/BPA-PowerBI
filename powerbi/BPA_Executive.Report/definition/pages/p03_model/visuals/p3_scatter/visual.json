@@ -349,5 +349,79 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "17cef36be718756ad38b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Cultivo"
+              }
+            },
+            "Property": "Cultivo"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "de75f6df9a494b869af8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Cultivo"
+              }
+            },
+            "Property": "Grupo"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1660e85c3340e58e6950",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tabla_Medidas"
+              }
+            },
+            "Property": "Error Absoluto (t)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6aed7705fc66401c1207",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tabla_Medidas"
+              }
+            },
+            "Property": "Produccion Real (t)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1879206cd823af6789fc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tabla_Medidas"
+              }
+            },
+            "Property": "Produccion Predicha (t)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

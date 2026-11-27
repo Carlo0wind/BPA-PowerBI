@@ -1,0 +1,15 @@
+table Dim_Comparacion_Variante
+
+	column Variante
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Variante
+
+	column Familia
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Familia
+
+	partition Dim_Comparacion_Variante = m
+		mode: import
+		source = Table.Distinct(Table.SelectColumns(Fact_Comparacion, {"Variante", "Familia"}))

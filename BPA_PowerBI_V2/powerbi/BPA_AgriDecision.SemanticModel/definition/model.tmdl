@@ -1,0 +1,51 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["pRutaProyecto", "Fact_Predicciones", "Fact_Factores", "Fact_Metricas_Modelo", "Fact_Candidatos_Modelo", "Fact_Feature_Importance", "Dim_Pais", "Dim_Cultivo", "Dim_Ejecucion"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Fact_Predicciones
+ref table Fact_Factores
+ref table Fact_Metricas_Modelo
+ref table Fact_Candidatos_Modelo
+ref table Fact_Feature_Importance
+ref table Dim_Pais
+ref table Dim_Cultivo
+ref table Dim_Anio
+ref table Dim_Ejecucion
+ref table Dim_Horizonte_Futuro
+ref table Param_Var_Area
+ref table Param_Var_Insumos
+ref table Param_Shock_Climatico
+ref table Tabla_Medidas
+ref table Exec_EDA_Grupo
+ref table Exec_EDA_Rango
+ref table Exec_EDA_Cultivo
+ref table Param_Metrica_Selector
+ref table Exec_Pais
+ref table Exec_Cultivo
+ref table Exec_Factor_Peso
+ref table Exec_Factor_Relacion
+ref table Exec_Escenario
+
+ref cultureInfo es-ES
+
+
+ref table Fact_Comparacion
+
+ref table Dim_Comparacion_Variante
+
+ref table Dim_Comparacion_Target
+
+ref table Param_Comparacion_Metrica
+
+
+

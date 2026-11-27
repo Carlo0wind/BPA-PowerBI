@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "p3_bar_cands",
   "position": {
     "x": 108,
@@ -28,8 +28,8 @@
               },
               "queryRef": "Fact_Candidatos_Modelo.Modelo_Corto",
               "nativeQueryRef": "Modelo_Corto",
-              "displayName": "Modelo Candidato",
-              "active": true
+              "active": true,
+              "displayName": "Modelo Candidato"
             }
           ]
         },
@@ -609,7 +609,36 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "de972a5a5d6a9f43b279",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Candidatos_Modelo"
+              }
+            },
+            "Property": "Modelo_Corto"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2c90f4d00bf0e91d4a55",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tabla_Medidas"
+              }
+            },
+            "Property": "R2 Candidato"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

@@ -1,0 +1,16 @@
+table Param_Shock_Climatico
+	lineageTag: cf4f800e-7235-5034-8d20-64e3bcbfc61b
+
+	column Shock_Climatico
+		dataType: double
+		formatString: 0%
+		lineageTag: fb994bae-e629-582a-9394-7e5d32387c8c
+		summarizeBy: none
+		sourceColumn: [Shock_Climatico]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Param_Shock_Climatico = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(-0.25, 0.10, 0.05), "Shock_Climatico", ROUND([Value], 2))
+

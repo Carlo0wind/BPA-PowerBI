@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "v1_overview",
+    "v2_risk",
+    "v3_drivers",
+    "v4_model",
+    "v5_comparison",
+    "v5_decision",
+    "tt_comparison",
+    "comp_detail"
+  ],
+  "activePageName": "v5_comparison"
+}

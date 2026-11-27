@@ -1,0 +1,107 @@
+table Fact_Candidatos_Modelo
+	lineageTag: 7ea21a1e-dc68-58a0-8245-65805418dfa5
+
+	column Fecha_Ejecucion
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 1290da64-8edf-5b79-8a3f-324587561e1e
+		summarizeBy: none
+		sourceColumn: Fecha_Ejecucion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: 536699d8-3223-5109-880e-2b57620e840e
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column R2
+		dataType: double
+		formatString: 0.00%
+		lineageTag: c7d57005-2882-52ca-9baa-9f14ffd460b4
+		summarizeBy: average
+		sourceColumn: R2
+
+		annotation SummarizationSetBy = Automatic
+
+	column RMSE
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 69eb1194-9c33-5c2c-b134-e6d69786f085
+		summarizeBy: average
+		sourceColumn: RMSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column R2_En_Rango_078_095
+		dataType: boolean
+		lineageTag: 889ebf42-b029-5c76-96b4-0f7cc6afd394
+		summarizeBy: none
+		sourceColumn: R2_En_Rango_078_095
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seleccionado
+		dataType: boolean
+		lineageTag: 982fe879-2017-5849-ad34-14bfc4268ad1
+		summarizeBy: none
+		sourceColumn: Seleccionado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parametros
+		dataType: string
+		lineageTag: bc91eb10-041a-54a6-85c7-eca05d36164e
+		summarizeBy: none
+		sourceColumn: Parametros
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nombre corto y legible del modelo candidato para visuales ejecutivos.
+	column Modelo_Corto =
+			SWITCH (
+			    Fact_Candidatos_Modelo[Modelo],
+			    "DecisionTreeRegressor (Arbol de Decision)", "Árbol de Decisión (Base) ★",
+			    "DecisionTreeRegressor (Tuned)", "Árbol de Decisión (Tuned)",
+			    "RandomForestRegressor (No Lineal)", "Random Forest (Base)",
+			    "RandomForestRegressor (Tuned)", "Random Forest (Tuned)",
+			    "XGBoostRegressor (Gradient Boosting)", "XGBoost (Base)",
+			    "XGBoostRegressor (Tuned)", "XGBoost (Tuned)",
+			    "StandardLinearModel(transformation=linear)", "Lineal OLS",
+			    "StandardLinearModel(transformation=sqrt)", "Lineal (Sqrt)",
+			    "StandardLinearModel(transformation=log)", "Lineal (Log)",
+			    "StandardLinearModel(transformation=yeo-johnson)", "Lineal (Yeo-Johnson)",
+			    "AdvancedRegressionModel(polynomial, degree=2, transformation=linear)", "Polinomial G2 (Lineal)",
+			    "AdvancedRegressionModel(polynomial, degree=3, transformation=linear)", "Polinomial G3 (Lineal)",
+			    "AdvancedRegressionModel(polynomial, degree=2, transformation=sqrt)", "Polinomial G2 (Sqrt)",
+			    "AdvancedRegressionModel(polynomial, degree=3, transformation=sqrt)", "Polinomial G3 (Sqrt)",
+			    "AdvancedRegressionModel(polynomial, degree=2, transformation=log)", "Polinomial G2 (Log)",
+			    "AdvancedRegressionModel(polynomial, degree=2, transformation=yeo-johnson)", "Polinomial G2 (Yeo-Johnson)",
+			    "AdvancedRegressionModel(polynomial, degree=3, transformation=yeo-johnson)", "Polinomial G3 (Yeo-Johnson)",
+			    Fact_Candidatos_Modelo[Modelo]
+			)
+		dataType: string
+		lineageTag: eb426d62-4eae-4133-8c09-07cc2a99a360
+		summarizeBy: none
+
+	partition Fact_Candidatos_Modelo = m
+		mode: import
+		source =
+				let
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\outputs\model_candidates.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+					Tipos = Table.TransformColumnTypes(Encabezados, {
+						{"Fecha_Ejecucion", type datetime},
+						{"Modelo", type text},
+						{"R2", type number},
+						{"RMSE", type number},
+						{"R2_En_Rango_078_095", type logical},
+						{"Seleccionado", type logical},
+						{"Parametros", type text}
+					}, "en-US")
+				in
+					Tipos
+

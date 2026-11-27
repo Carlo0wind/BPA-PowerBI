@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "p1_line_hist",
   "position": {
     "x": 458,
@@ -28,8 +28,8 @@
               },
               "queryRef": "Dim_Anio.Anio",
               "nativeQueryRef": "Anio",
-              "displayName": "Año",
-              "active": true
+              "active": true,
+              "displayName": "Año"
             }
           ]
         },
@@ -491,5 +491,65 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b696172b8e1663814120",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Anio"
+              }
+            },
+            "Property": "Anio"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e2e24c7e4f3991de5a09",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tabla_Medidas"
+              }
+            },
+            "Property": "Produccion Real (t)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2f73bb6042e2f680e89c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tabla_Medidas"
+              }
+            },
+            "Property": "Produccion Predicha (t)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "efa8185b3ba0bbf0c08a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tabla_Medidas"
+              }
+            },
+            "Property": "Produccion Media Movil 3A (t)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

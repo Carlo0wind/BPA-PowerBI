@@ -1,0 +1,44 @@
+table Exec_Escenario
+	lineageTag: 979c9307-af28-54f8-94c7-0562b25ed4cf
+
+	measure 'Escenario Sube %' = VAR x = SUM ( Exec_Escenario[Cambio] ) RETURN IF ( x >= 0, x )
+		formatString: +0.0%;-0.0%
+		lineageTag: a7ff9aae-5334-5b4c-8c73-89099e59e0ba
+
+	measure 'Escenario Baja %' = VAR x = SUM ( Exec_Escenario[Cambio] ) RETURN IF ( x < 0, x )
+		formatString: +0.0%;-0.0%
+		lineageTag: 3274fed0-d0dc-55f9-9c6a-d2b2162683d3
+
+	column Escenario
+		dataType: string
+		lineageTag: 927a531a-24d2-5d3e-9e5a-284e4fbe65e4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Escenario]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 1338d2dd-a7ee-58ec-80f1-a42b268f859c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cambio
+		dataType: double
+		lineageTag: 66765028-5b73-5013-b982-b9ee8f914878
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cambio]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Exec_Escenario = calculated
+		mode: import
+		source = DATATABLE ( "Escenario", STRING, "Orden", INTEGER, "Cambio", DOUBLE, { { "−10% área e insumos", 1, -0.515 }, { "+5% área e insumos", 2, 0.142 }, { "+10% área e insumos", 3, -0.373 } } )
+
