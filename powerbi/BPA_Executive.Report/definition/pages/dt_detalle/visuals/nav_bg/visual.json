@@ -6,7 +6,7 @@
     "y": 0,
     "z": 100,
     "height": 720,
-    "width": 84,
+    "width": 96,
     "tabOrder": 100
   },
   "visual": {
@@ -41,13 +41,17 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "fillColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2744'"
+                      "Value": "'#171C23'"
                     }
                   }
                 }
@@ -60,6 +64,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
@@ -72,13 +79,17 @@
                   "Value": "false"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "lineColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F2744'"
+                      "Value": "'#171C23'"
                     }
                   }
                 }
@@ -91,6 +102,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]

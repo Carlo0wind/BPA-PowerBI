@@ -1,0 +1,193 @@
+table Fact_Factores
+	lineageTag: 6e17ff09-0bd9-5350-bc67-96f342bb90d1
+
+	column Pais
+		dataType: string
+		lineageTag: b44dc60b-c773-5c88-83b4-c91f95692a33
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d8aefd6-5802-5aab-b368-9bdc20fac6b5
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cultivo
+		dataType: string
+		lineageTag: fdcd8f99-5847-58d5-bfc1-d359dd6fd3b2
+		summarizeBy: none
+		sourceColumn: Cultivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area_Cosechada_ha
+		dataType: double
+		formatString: #,0
+		lineageTag: 618811fa-dcb8-5cc4-88b8-dbb2df1ae6d6
+		summarizeBy: sum
+		sourceColumn: Area_Cosechada_ha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area_Total_1000ha
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1f708b2b-c8ee-5c52-ae7b-24aa7e61391f
+		summarizeBy: average
+		sourceColumn: Area_Total_1000ha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rendimiento_t_ha
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 06ba5995-9c99-523c-bebb-51f957b77465
+		summarizeBy: average
+		sourceColumn: Rendimiento_t_ha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cambio_Temp_C
+		dataType: double
+		formatString: 0.00
+		lineageTag: bb4cf6a7-6372-5366-8c4c-41998c0e7bd0
+		summarizeBy: average
+		sourceColumn: Cambio_Temp_C
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAP
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 02b36518-562c-54ea-8058-c2954d0ca81e
+		summarizeBy: sum
+		sourceColumn: MAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAP
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bba12206-6bc0-599e-ba43-e77dec9c3da0
+		summarizeBy: sum
+		sourceColumn: DAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Urea
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9e282c19-20c8-5285-ac5b-7df8dd92821b
+		summarizeBy: sum
+		sourceColumn: Urea
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOP
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 171a7198-a013-5d89-bd62-dd7cee0d759c
+		summarizeBy: sum
+		sourceColumn: SOP
+
+		annotation SummarizationSetBy = Automatic
+
+	column AN
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eadeac04-e25d-595a-b5b0-728d2f45cd02
+		summarizeBy: sum
+		sourceColumn: AN
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOP
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 69e8a04a-7ce2-53b3-b7af-f1695c677c76
+		summarizeBy: sum
+		sourceColumn: MOP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Insecticides
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4ede2c1e-f31c-533f-8622-f654f3807f82
+		summarizeBy: sum
+		sourceColumn: Insecticides
+
+		annotation SummarizationSetBy = Automatic
+
+	column Herbicides
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 14b4fca3-a215-53fb-90ed-8eafe440ad25
+		summarizeBy: sum
+		sourceColumn: Herbicides
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fungicides_Bactericides
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 75109601-80ec-589c-9c26-09e97fdd0d06
+		summarizeBy: sum
+		sourceColumn: Fungicides_Bactericides
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Factores = m
+		mode: import
+		source =
+				let
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\df_consolidado_limpiado.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+					Seleccion = Table.SelectColumns(Encabezados, {
+						"Pais", "Year", "Cultivo",
+						"Area Cosechada (ha)", "Area Total (1000 ha)", "Rendimiento (t/ha)", "Cambio Temp. (C°)",
+						"Monoammonium phosphate (MAP)", "Diammonium phosphate (DAP)", "Urea",
+						"Potassium sulphate (sulphate of potash) (SOP)", "Ammonium nitrate (AN)",
+						"Potassium chloride (muriate of potash) (MOP)",
+						"Insecticides", "Herbicides", "Fungicides and Bactericides"
+					}),
+					Renombrado = Table.RenameColumns(Seleccion, {
+						{"Year", "Anio"},
+						{"Area Cosechada (ha)", "Area_Cosechada_ha"},
+						{"Area Total (1000 ha)", "Area_Total_1000ha"},
+						{"Rendimiento (t/ha)", "Rendimiento_t_ha"},
+						{"Cambio Temp. (C°)", "Cambio_Temp_C"},
+						{"Monoammonium phosphate (MAP)", "MAP"},
+						{"Diammonium phosphate (DAP)", "DAP"},
+						{"Potassium sulphate (sulphate of potash) (SOP)", "SOP"},
+						{"Ammonium nitrate (AN)", "AN"},
+						{"Potassium chloride (muriate of potash) (MOP)", "MOP"},
+						{"Fungicides and Bactericides", "Fungicides_Bactericides"}
+					}),
+					Tipos = Table.TransformColumnTypes(Renombrado, {
+						{"Pais", type text},
+						{"Anio", Int64.Type},
+						{"Cultivo", type text},
+						{"Area_Cosechada_ha", type number},
+						{"Area_Total_1000ha", type number},
+						{"Rendimiento_t_ha", type number},
+						{"Cambio_Temp_C", type number},
+						{"MAP", type number},
+						{"DAP", type number},
+						{"Urea", type number},
+						{"SOP", type number},
+						{"AN", type number},
+						{"MOP", type number},
+						{"Insecticides", type number},
+						{"Herbicides", type number},
+						{"Fungicides_Bactericides", type number}
+					}, "en-US")
+				in
+					Tipos
+

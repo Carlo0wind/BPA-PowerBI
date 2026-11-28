@@ -1,0 +1,40 @@
+table Exec_Factor_Relacion
+	lineageTag: ecd0e0a2-7249-54bd-a229-971686dfbf85
+
+	measure 'Relacion Produccion' = SUM ( Exec_Factor_Relacion[Relacion] )
+		formatString: 0.00
+		lineageTag: 18706236-5b09-507a-95c0-0072c62b7cf4
+
+	column Factor
+		dataType: string
+		lineageTag: af94fa29-ab33-5b06-b00b-a878ca7120db
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Factor]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: dcce0798-fe14-5989-9814-b13cfeadf379
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Relacion
+		dataType: double
+		lineageTag: c646a4c8-204a-5a84-b6ac-889fb4c5d19b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Relacion]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Exec_Factor_Relacion = calculated
+		mode: import
+		source = DATATABLE ( "Factor", STRING, "Orden", INTEGER, "Relacion", DOUBLE, { { "Área cosechada", 1, 0.89 }, { "Fertilizante DAP", 2, 0.82 }, { "Urea", 3, 0.81 }, { "Insecticidas", 4, 0.77 }, { "Temperatura", 5, 0.08 } } )
+

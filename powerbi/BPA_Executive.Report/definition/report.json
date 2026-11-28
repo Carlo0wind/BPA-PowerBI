@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU10",
@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "theme_bpa_executive-f7a4c219.json",
+      "name": "theme_bpa_upc_g1-20261126.json",
       "reportVersionAtImport": {
         "visual": "1.8.95",
         "report": "2.0.95",
@@ -37,8 +37,18 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "theme_bpa_executive-f7a4c219.json",
-          "path": "theme_bpa_executive-f7a4c219.json",
+          "name": "hero_agri_aerial.jpg",
+          "path": "hero_agri_aerial.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "logo_upc.png",
+          "path": "logo_upc.png",
+          "type": "Image"
+        },
+        {
+          "name": "theme_bpa_upc_g1-20261126.json",
+          "path": "theme_bpa_upc_g1-20261126.json",
           "type": "CustomTheme"
         }
       ]
@@ -49,6 +59,5 @@
     "exportDataMode": "AllowSummarized",
     "defaultFilterActionIsDataFilter": true,
     "useEnhancedTooltips": true
-  },
-  "linguisticSchemaSyncVersion": 2
+  }
 }

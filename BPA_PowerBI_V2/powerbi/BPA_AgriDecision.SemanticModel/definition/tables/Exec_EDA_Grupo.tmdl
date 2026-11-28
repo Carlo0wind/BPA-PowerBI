@@ -1,0 +1,43 @@
+table Exec_EDA_Grupo
+	lineageTag: 7842d99e-f97a-5cc4-80b5-60d6c13199bb
+
+	/// Registros pais-cultivo-año del dataset EDA por agrupacion de cultivo.
+	measure 'EDA Registros' = SUM ( Exec_EDA_Grupo[Registros] )
+		formatString: #,0
+		lineageTag: bbd3f92e-021e-5503-90b6-9a4de1abd63a
+
+	column Agrupacion
+		dataType: string
+		lineageTag: 96a095e0-ccf3-5e31-94a5-399047891691
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Agrupacion]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 001909c0-a407-5d2c-ade4-56b75ebf64fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Registros
+		dataType: int64
+		formatString: 0
+		lineageTag: 2295d426-e29e-5dcc-98ed-518478915d3d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Registros]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Exec_EDA_Grupo = calculated
+		mode: import
+		source = DATATABLE ( "Agrupacion", STRING, "Orden", INTEGER, "Registros", INTEGER, { { "Frutas", 1, 3139 }, { "Hortalizas", 2, 2353 }, { "Otros", 3, 1665 }, { "Cereales", 4, 979 }, { "Oleaginosas", 5, 621 }, { "Legumbres", 6, 588 }, { "Frutos secos", 7, 552 }, { "Tabaco", 8, 138 }, { "Caucho natural", 9, 81 }, { "Fibras textiles", 10, 69 } } )
+

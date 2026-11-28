@@ -1,0 +1,2 @@
+﻿Fecha_Ejecucion,Modelo,Parametros,Conjunto,N_Registros,R2,RMSE,MAE,WAPE_Pct
+2026-11-25 01:52:38,DecisionTreeRegressor (Arbol de Decision),"{'model_type': 'decision_tree', 'max_depth': 10}",Validacion_holdout_seleccion,2037,0.9065680160089316,11681647.981481504,1224388.549141932,29.326445838296024

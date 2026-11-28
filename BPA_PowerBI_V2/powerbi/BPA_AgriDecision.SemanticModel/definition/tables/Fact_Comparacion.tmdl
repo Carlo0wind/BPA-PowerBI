@@ -1,0 +1,354 @@
+/// Una fila por configuracion intentada en la salida maestra; nunca por fold o iteracion de tuning.
+table Fact_Comparacion
+	lineageTag: 1f635fe0-e343-40d4-b2c7-40adeb19d0b4
+
+	/// R2 del hold-out aleatorio de seleccion; maximo en una celda con varias configuraciones.
+	measure 'Comp R2' = MAX ( 'Fact_Comparacion'[R2] )
+		formatString: 0.0000
+		displayFolder: 05_Comparacion
+		lineageTag: e19ac673-ec18-4660-bc67-7e06da224390
+
+	/// RMSE del mismo hold-out en toneladas originales; minimo en celdas multiples.
+	measure 'Comp RMSE' = MIN ( 'Fact_Comparacion'[RMSE] )
+		formatString: #,0.00
+		displayFolder: 05_Comparacion
+		lineageTag: c686159c-8dc7-4bde-b2eb-b76357b88bed
+
+	/// Metrica seleccionada; solo se ofrecen las publicadas bajo el mismo protocolo.
+	measure 'Comp Metrica' = SELECTEDVALUE ( 'Param_Comparacion_Metrica'[Valor], "R2" )
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: 99450a98-552e-4659-8d2c-d64fac0def6d
+
+	/// Valor numerico de la metrica elegida, sin recortar R2 negativos.
+	measure 'Comp Valor' = SWITCH ( [Comp Metrica], "R2", [Comp R2], "RMSE (t)", [Comp RMSE] )
+		formatString: #,0.0000
+		displayFolder: 05_Comparacion
+		lineageTag: c2bfee88-2e0c-49e6-be9f-03d4a1cd3ea4
+
+	/// Configuraciones intentadas, incluidos fallos; no cuenta folds.
+	measure 'Comp Intentos' = CALCULATE ( COUNTROWS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ) )
+		formatString: 0
+		displayFolder: 05_Comparacion
+		lineageTag: b29d16ca-81d7-4f54-98d5-9ebb61b53400
+
+	/// Configuraciones con metricas publicadas; mantiene visible el universo al explorar.
+	measure 'Comp Experimentos' = CALCULATE ( COUNT ( 'Fact_Comparacion'[R2] ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ) )
+		formatString: 0
+		displayFolder: 05_Comparacion
+		lineageTag: 4013895f-1631-49ac-89c1-faf553706ca3
+
+	/// Familias distintas, sin confundir grados ni versiones con algoritmos nuevos.
+	measure 'Comp Familias' = CALCULATE ( DISTINCTCOUNT ( 'Fact_Comparacion'[Familia] ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ) )
+		formatString: 0
+		displayFolder: 05_Comparacion
+		lineageTag: 234f0f6a-5b45-4107-9081-92d87b82bb79
+
+	/// Familias con alguna configuracion dentro del rango del notebook [0.78, 0.95].
+	measure 'Comp Finalistas' = CALCULATE ( DISTINCTCOUNT ( 'Fact_Comparacion'[Familia] ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Finalista] = TRUE () )
+		formatString: 0
+		displayFolder: 05_Comparacion
+		lineageTag: c09f3325-3827-4a0c-855e-860fba520073
+
+	/// Modelos con R2 dentro del rango valido del notebook [0.78, 0.95], diferente de la meta empresarial 0.80.
+	measure 'Comp Config Finalistas' = CALCULATE ( COUNTROWS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Finalista] = TRUE () )
+		formatString: 0
+		displayFolder: 05_Comparacion
+		lineageTag: 1e11986f-86d1-4ffb-8c58-d88ce1909c14
+
+	/// Modelos con metricas cuyo R2 quedo fuera del rango valido [0.78, 0.95]; no incluye el fallo sin metricas.
+	measure 'Comp Descartados' = [Comp Experimentos] - [Comp Config Finalistas]
+		formatString: 0
+		displayFolder: 05_Comparacion
+		lineageTag: 8220864e-b5e1-4960-9121-ae98edb0d051
+
+	/// Configuraciones finales optimizadas; excluye ajustes internos de busqueda.
+	measure 'Comp Optimizadas' = CALCULATE ( COUNTROWS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Version] = "Optimizado" )
+		formatString: 0
+		displayFolder: 05_Comparacion
+		lineageTag: 88231941-f089-43dc-972d-faca27847a7a
+
+	/// Mejor R2 publicado en el protocolo comparable de la salida maestra.
+	measure 'Comp Mejor R2' = CALCULATE ( [Comp R2], REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ) )
+		formatString: 0.0000
+		displayFolder: 05_Comparacion
+		lineageTag: 0d5ee788-34c0-4c42-831a-2e33c544aedf
+
+	/// Modelo seleccionado por el notebook; permanece visible aun al filtrar otras alternativas.
+	measure 'Comp Elegido' =
+			CALCULATE (
+			    SELECTEDVALUE ( 'Fact_Comparacion'[Variante] ) & " | " & SELECTEDVALUE ( 'Fact_Comparacion'[Version] ),
+			    REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ),
+			    REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Seleccionado] = TRUE ()
+			)
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: cf4e2358-5548-414c-9783-7df75a4c7c75
+
+	/// RMSE en toneladas del ganador, del mismo hold-out que su R2.
+	measure 'Comp Ganador RMSE' = CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Seleccionado] = TRUE () )
+		formatString: #,0.00
+		displayFolder: 05_Comparacion
+		lineageTag: c18de5dd-d3be-4df9-a12c-22313cd3a773
+
+	/// Identificacion y metricas del elegido, independientes de filtros de exploracion.
+	measure 'Comp Panel' = [Comp Elegido] & " | R² " & FORMAT ( [Comp Ganador R2], "0.0000", "en-US" ) & " | RMSE " & FORMAT ( [Comp Ganador RMSE] / 1000000, "0.00", "en-US" ) & " Mt"
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: f9b75257-6043-4223-867f-810a9a3e738e
+
+	/// Mejor resultado por celda: max R2 o min RMSE. Ausencia no es cero; un fallo se distingue de no evaluado.
+	measure 'Comp Celda' =
+			IF (
+			    ISBLANK ( [Comp Valor] ),
+			    IF ( COUNTROWS ( 'Fact_Comparacion' ) > 0, "Fallo sin metricas", "No evaluado" ),
+			    FORMAT (
+			        [Comp Valor],
+			        IF ( ABS ( [Comp Valor] ) >= 1000000000, "0.00E+00", IF ( [Comp Metrica] = "R2", "0.0000", "#,0.00" ) ),
+			        "en-US"
+			    )
+			)
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: 043224cf-25ae-480a-8c8f-bd8f5007463f
+
+	/// Intensidad por posicion competitiva; mayor R2 o menor RMSE obtiene verde. Neutro para ausencia.
+	measure 'Comp Celda Color' =
+			VAR _value = [Comp Valor]
+			VAR _peers = ADDCOLUMNS (
+			    CALCULATETABLE ( 'Fact_Comparacion', ALLSELECTED ( 'Dim_Comparacion_Variante' ), ALLSELECTED ( 'Dim_Comparacion_Target' ) ),
+			    "@Score", IF ( [Comp Metrica] = "R2", 'Fact_Comparacion'[R2], -'Fact_Comparacion'[RMSE] )
+			)
+			VAR _score = IF ( [Comp Metrica] = "R2", _value, -_value )
+			VAR _rank = COUNTROWS ( FILTER ( _peers, NOT ISBLANK ( 'Fact_Comparacion'[R2] ) && [@Score] > _score ) )
+			RETURN IF ( ISBLANK ( _value ), "#F4F7F5", SWITCH ( TRUE (), _rank < 3, "#B3CEB5", _rank < 6, "#F4DDA6", "#F2C9C9" ) )
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: 85717699-9312-4810-a2fd-40a2b43ffc74
+
+	/// Configuraciones reales de la celda/punto; no mezcla hiperparametros de otra ejecucion.
+	measure 'Comp Detalle' =
+			CONCATENATEX (
+			    'Fact_Comparacion',
+			    'Fact_Comparacion'[Etiqueta] & " | " & 'Fact_Comparacion'[Estado] & " | " & 'Fact_Comparacion'[Parametros],
+			    UNICHAR ( 10 ), 'Fact_Comparacion'[Experimento], ASC
+			)
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: d6fbd14d-1fa8-4201-a38b-99c27c29201b
+
+	/// R2 tal como lo publica el notebook; extremos en notacion cientifica para que se puedan leer.
+	measure 'Comp R2 Texto' =
+			VAR _r2 = [Comp R2]
+			RETURN IF ( NOT ISBLANK ( _r2 ), FORMAT ( _r2, IF ( ABS ( _r2 ) >= 1000000, "0.00E+00", "0.0000" ), "en-US" ) )
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: 8c9fca9f-8063-451d-bc3d-b6dd8fb39adb
+
+	/// RMSE en millones de toneladas (Mt); errores extremos en toneladas con notacion cientifica.
+	measure 'Comp RMSE Texto' =
+			VAR _rmse = [Comp RMSE]
+			RETURN IF (
+			    NOT ISBLANK ( _rmse ),
+			    IF ( _rmse >= 1000000000000, FORMAT ( _rmse, "0.00E+00", "en-US" ) & " t", FORMAT ( _rmse / 1000000, "#,0.00", "en-US" ) & " Mt" )
+			)
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: 73f9eb83-6f99-4286-99e8-b22dac640e99
+
+	/// Estado del notebook: valido si R2 esta en [0.78, 0.95]; el elegido es el mayor R2 valido.
+	measure 'Comp Estado' = IF ( HASONEVALUE ( 'Fact_Comparacion'[Experimento] ), SWITCH ( TRUE (), ISBLANK ( [Comp R2] ), "Fallo sin métricas", SELECTEDVALUE ( 'Fact_Comparacion'[Seleccionado], FALSE () ), "Elegido", SELECTEDVALUE ( 'Fact_Comparacion'[Finalista], FALSE () ), "Válido", "Fuera de rango" ) )
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: 587f169e-20f8-4ad3-bce7-281d6d92c22b
+
+	/// Fondo verde para el ganador y neutro para las demás filas.
+	measure 'Comp Estado Color' = IF ( SELECTEDVALUE ( 'Fact_Comparacion'[Seleccionado], FALSE () ), "#B3CEB5", "#FFFFFF" )
+		formatString: @
+		displayFolder: 05_Comparacion
+		lineageTag: 996cd957-ca4c-4a8e-8596-857a6c6dab8c
+
+	/// R2 base; el grafico de tuning compara las dos versiones independientemente del segmentador de version.
+	measure 'Comp R2 Base' = CALCULATE ( [Comp R2], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Base" )
+		formatString: 0.0000
+		displayFolder: 05_Comparacion
+		lineageTag: d7ed25ed-dadb-4f84-9993-5fba35a67097
+
+	/// R2 optimizado sobre exactamente el mismo hold-out.
+	measure 'Comp R2 Optimizado' = CALCULATE ( [Comp R2], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Optimizado" )
+		formatString: 0.0000
+		displayFolder: 05_Comparacion
+		lineageTag: 39ebc37a-f41f-4e58-b9d6-f59e81a2e622
+
+	/// Diferencia absoluta optimizado menos base; no es porcentaje relativo.
+	measure 'Comp Delta R2' = IF ( NOT ISBLANK ( [Comp R2 Base] ) && NOT ISBLANK ( [Comp R2 Optimizado] ), [Comp R2 Optimizado] - [Comp R2 Base] )
+		formatString: +0.0000;-0.0000;0.0000
+		displayFolder: 05_Comparacion
+		lineageTag: 56af2b37-a613-4975-bd52-067a65529d9a
+
+	/// Cambio RMSE en toneladas; negativo implica mejora. No se calculan errores no publicados.
+	measure 'Comp Delta RMSE' =
+			VAR _base = CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Base" )
+			VAR _tuned = CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Optimizado" )
+			RETURN IF ( NOT ISBLANK ( _base ) && NOT ISBLANK ( _tuned ), _tuned - _base )
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: 05_Comparacion
+		lineageTag: 60b55ef2-ad6f-4401-bd46-ac1cecff1fa0
+
+	/// RMSE base en millones de toneladas, mismo hold-out.
+	measure 'Comp RMSE Base Mt' = CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Base" ) / 1000000
+		formatString: 0.00
+		displayFolder: 05_Comparacion
+		lineageTag: 29b41e6d-f463-44a2-a29e-3564ea6cb098
+
+	/// RMSE optimizado en millones de toneladas, mismo hold-out.
+	measure 'Comp RMSE Optimizado Mt' = CALCULATE ( [Comp RMSE], REMOVEFILTERS ( 'Fact_Comparacion'[Version] ), 'Fact_Comparacion'[Version] = "Optimizado" ) / 1000000
+		formatString: 0.00
+		displayFolder: 05_Comparacion
+		lineageTag: d061fa0b-01c0-4472-9724-0e718f11f234
+
+	/// Solo familias con resultado base y optimizado sobre el mismo protocolo.
+	measure 'Comp Tiene Par' = IF ( NOT ISBLANK ( [Comp R2 Base] ) && NOT ISBLANK ( [Comp R2 Optimizado] ), 1, 0 )
+		formatString: 0
+		displayFolder: 05_Comparacion
+		lineageTag: d6e324c7-8c91-460a-8587-2c95e5f6c490
+
+	measure 'Comp Ganador Modelo' = CALCULATE ( SELECTEDVALUE ( 'Fact_Comparacion'[Familia] ) & " · " & SELECTEDVALUE ( 'Fact_Comparacion'[Version] ), REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Seleccionado] = TRUE () )
+		displayFolder: 05_Comparacion
+		lineageTag: 369a7a96-cd31-46e3-82df-92903f7dfa97
+
+	measure 'Comp Ganador R2' = CALCULATE ( [Comp R2], REMOVEFILTERS ( 'Fact_Comparacion' ), REMOVEFILTERS ( 'Dim_Comparacion_Variante' ), REMOVEFILTERS ( 'Dim_Comparacion_Target' ), 'Fact_Comparacion'[Seleccionado] = TRUE () )
+		formatString: 0.0000
+		displayFolder: 05_Comparacion
+		lineageTag: 91fb21aa-2771-446b-95fd-a7e193d7be39
+
+	measure 'Comp Ganador RMSE Mt' = DIVIDE ( [Comp Ganador RMSE], 1000000 )
+		formatString: #,0.00
+		displayFolder: 05_Comparacion
+		lineageTag: 50de3929-c2b0-4afa-bfa3-7856df846553
+
+	column Experimento
+		dataType: string
+		isHidden
+		lineageTag: 2f92e635-ec64-4721-82ca-6be679d95ac2
+		summarizeBy: none
+		sourceColumn: Experimento
+
+	column Modelo
+		dataType: string
+		lineageTag: 4050c515-38cf-4a4d-9dd9-efc05ea3d76b
+		summarizeBy: none
+		sourceColumn: Modelo
+
+	column Etiqueta
+		dataType: string
+		lineageTag: e125c7b4-7333-4e8a-bb11-e1a70e15526d
+		summarizeBy: none
+		sourceColumn: Etiqueta
+
+	column Familia
+		dataType: string
+		lineageTag: f2255081-2a1a-40eb-9772-558e34d55097
+		summarizeBy: none
+		sourceColumn: Familia
+
+	column Variante
+		dataType: string
+		lineageTag: a0ad1e25-39ce-4779-9dba-3cc740c57502
+		summarizeBy: none
+		sourceColumn: Variante
+
+	column Target
+		dataType: string
+		lineageTag: 51d15efd-43e8-44e9-94dc-01f7f7af6ca3
+		summarizeBy: none
+		sourceColumn: Target
+
+	column Version
+		dataType: string
+		lineageTag: 3e2f66ae-cd54-401f-96d0-d44788dd4c7a
+		summarizeBy: none
+		sourceColumn: Version
+
+	column R2
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 7020b048-d12a-430d-8d9f-ff3ac8cae664
+		summarizeBy: none
+		sourceColumn: R2
+
+	column RMSE
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0926a546-b725-4ade-9d6a-3df47baaeca7
+		summarizeBy: none
+		sourceColumn: RMSE
+
+	column Finalista
+		dataType: boolean
+		isHidden
+		lineageTag: 16eaa5fa-4bbb-4a41-85c5-192938987d19
+		summarizeBy: none
+		sourceColumn: Finalista
+
+	column Seleccionado
+		dataType: boolean
+		isHidden
+		lineageTag: c131611e-fc9d-44b0-827e-a6a5a649e405
+		summarizeBy: none
+		sourceColumn: Seleccionado
+
+	column Serie
+		dataType: string
+		isHidden
+		lineageTag: cddf6c62-cbd7-4886-b992-955a0269189a
+		summarizeBy: none
+		sourceColumn: Serie
+
+	column Estado
+		dataType: string
+		lineageTag: 4c9fd525-6a83-49da-a704-6385ca89224e
+		summarizeBy: none
+		sourceColumn: Estado
+
+	column Parametros
+		dataType: string
+		lineageTag: f1ba66cd-fe9a-4f9b-b1f3-76b742ff0f5f
+		summarizeBy: none
+		sourceColumn: Parametros
+
+	column Fuente
+		dataType: string
+		lineageTag: 45cc0e6b-9adf-44d3-a769-a87ce1b31d90
+		summarizeBy: none
+		sourceColumn: Fuente
+
+	partition Fact_Comparacion = m
+		mode: import
+		source =
+				let
+							    Source = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\comparison_experiments.csv"), [Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+							    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+							    NullMetrics = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"R2", "RMSE"}),
+							    Types = Table.TransformColumnTypes(NullMetrics, {
+							{"Experimento", type text},
+				{"Modelo", type text},
+				{"Etiqueta", type text},
+				{"Familia", type text},
+				{"Variante", type text},
+				{"Target", type text},
+				{"Version", type text},
+				{"R2", type number},
+				{"RMSE", type number},
+				{"Finalista", type logical},
+				{"Seleccionado", type logical},
+				{"Serie", type text},
+				{"Estado", type text},
+				{"Parametros", type text},
+				{"Fuente", type text}
+							    }, "en-US")
+							in
+							    Types
+
+	annotation PBI_ResultType = Table
+

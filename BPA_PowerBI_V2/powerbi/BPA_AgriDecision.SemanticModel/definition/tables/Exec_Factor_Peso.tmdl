@@ -1,0 +1,40 @@
+table Exec_Factor_Peso
+	lineageTag: 6c5892b3-8793-573c-83fd-a5cae7c0d94f
+
+	measure 'Peso Factor %' = SUM ( Exec_Factor_Peso[Peso] )
+		formatString: 0%
+		lineageTag: 0b1d1d86-8241-56e9-8104-8ceee01cf335
+
+	column Factor
+		dataType: string
+		lineageTag: 781ff389-ac6f-5786-b92d-78318f5ae168
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Factor]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 35a6007e-1d21-595e-95c4-786d048d7275
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Peso
+		dataType: double
+		lineageTag: 38625779-d317-54b6-bdd1-adde0046cba6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Peso]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Exec_Factor_Peso = calculated
+		mode: import
+		source = DATATABLE ( "Factor", STRING, "Orden", INTEGER, "Peso", DOUBLE, { { "Fertilizante MAP", 1, 0.431 }, { "Insecticidas", 2, 0.237 }, { "Área cosechada", 3, 0.236 }, { "Otros 9 insumos", 4, 0.096 } } )
+

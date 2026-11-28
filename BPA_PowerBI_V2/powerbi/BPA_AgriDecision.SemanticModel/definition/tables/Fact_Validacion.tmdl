@@ -1,0 +1,57 @@
+table Fact_Validacion
+	lineageTag: 34102e8c-751b-44bd-a3ed-9d4590cd9003
+
+	measure 'Validacion Real (t)' = SELECTEDVALUE ( Fact_Validacion[Real_t] )
+		formatString: #,0
+		lineageTag: 4639a352-0c82-4af2-93b9-23947f40a291
+
+	measure 'Validacion Estimada (t)' = SELECTEDVALUE ( Fact_Validacion[Estimada_t] )
+		formatString: #,0
+		lineageTag: 9df24e38-1c09-4b16-9a1e-a9ff1848ac20
+
+	measure 'Validacion Color' = IF ( SELECTEDVALUE ( Fact_Validacion[Serie] ) = "Referencia y=x", "#64776E", "#32845B" )
+		lineageTag: ea754af9-d752-4d03-8630-6dd7dc7efe6a
+
+	column Punto
+		dataType: string
+		lineageTag: 0a02aee3-5b7d-422d-add1-1a9a37c44fdd
+		summarizeBy: none
+		sourceColumn: Punto
+
+	column Serie
+		dataType: string
+		lineageTag: 19035b23-ce15-48b3-9225-dbc2e07d3aaa
+		summarizeBy: none
+		sourceColumn: Serie
+
+	column Real_t
+		dataType: double
+		lineageTag: 2bfa27db-4515-44d1-9104-754a0dd8f1d6
+		summarizeBy: none
+		sourceColumn: Real_t
+
+	column Estimada_t
+		dataType: double
+		lineageTag: 36ef576f-e784-46be-81d0-ffcd65d36cba
+		summarizeBy: none
+		sourceColumn: Estimada_t
+
+	partition Fact_Validacion = m
+		mode: import
+		source =
+				let
+					Observaciones = Table.SelectRows(Fact_Predicciones, each [Conjunto_Seleccion] = "Validacion" and [Produccion_Real_t] > 0 and [Produccion_Predicha_t] > 0),
+					Identificadas = Table.AddColumn(Observaciones, "Punto", each Text.Combine({[Pais], [Cultivo], Text.From([Anio], "en-US"), DateTime.ToText([Fecha_Ejecucion], "yyyy-MM-dd HH:mm:ss")}, " · "), type text),
+					Columnas = Table.SelectColumns(Identificadas, {"Punto", "Produccion_Real_t", "Produccion_Predicha_t"}),
+					Renombradas = Table.RenameColumns(Columnas, {{"Produccion_Real_t", "Real_t"}, {"Produccion_Predicha_t", "Estimada_t"}}),
+					Validacion = Table.AddColumn(Renombradas, "Serie", each "Validación", type text),
+					Magnitudes = List.Combine({Validacion[Real_t], Validacion[Estimada_t]}),
+					Minimo = if List.IsEmpty(Magnitudes) then null else Number.Log10(List.Min(Magnitudes)),
+					Maximo = if List.IsEmpty(Magnitudes) then null else Number.Log10(List.Max(Magnitudes)),
+					Referencia = if Minimo = null then {} else List.Transform({0..48}, (i) =>
+						let valor = Number.Power(10, Minimo + i * (Maximo - Minimo) / 48)
+						in {"y=x · " & Text.From(i, "en-US"), valor, valor, "Referencia y=x"}),
+					TablaReferencia = #table(type table [Punto=text, Real_t=number, Estimada_t=number, Serie=text], Referencia)
+				in
+					Table.Combine({Validacion, TablaReferencia})
+

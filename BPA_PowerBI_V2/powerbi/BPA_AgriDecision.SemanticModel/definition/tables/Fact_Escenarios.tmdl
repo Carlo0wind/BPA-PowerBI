@@ -1,0 +1,114 @@
+table Fact_Escenarios
+	lineageTag: 2e5ac905-bd57-424b-a5b0-8bc2f8351c16
+
+	measure 'Escenario Produccion (t)' = IF ( HASONEVALUE ( Fact_Escenarios[Escenario] ), SUM ( Fact_Escenarios[Produccion_Estimada_t] ) )
+		formatString: #,0
+		lineageTag: ce15c73d-8137-4a7b-9bec-27b5db3394e5
+
+	measure 'Escenario Base (t)' = CALCULATE ( [Escenario Produccion (t)], REMOVEFILTERS ( Fact_Escenarios[Escenario_Orden] ), Fact_Escenarios[Escenario] = "Base" )
+		formatString: #,0
+		lineageTag: 052dfcaa-d3d2-40df-9eb8-b53ed389589d
+
+	measure 'Escenario Real Campana (t)' =
+			VAR Anios = VALUES ( Fact_Escenarios[Anio] )
+			RETURN CALCULATE ( [Produccion Real (t)], KEEPFILTERS ( TREATAS ( Anios, Dim_Anio[Anio] ) ) )
+		formatString: #,0
+		lineageTag: eb9617a8-cf43-43e1-9bd2-f39c0547d581
+
+	measure 'Escenario Diferencia Base %' =
+			VAR Base = [Escenario Base (t)]
+			VAR Real = [Escenario Real Campana (t)]
+			RETURN IF ( NOT ISBLANK ( Base ), DIVIDE ( Base - Real, Real ) )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 6b505ed8-aff1-427f-a7ee-11c8bc95725e
+
+	measure 'Escenario WAPE Validacion %' =
+			VAR Anios = VALUES ( Fact_Escenarios[Anio] )
+			RETURN CALCULATE ( [WAPE Solo Validacion %], KEEPFILTERS ( TREATAS ( Anios, Dim_Anio[Anio] ) ) )
+		formatString: 0.0%
+		lineageTag: 24dcbca5-0e54-43ca-8f97-089887f3bec0
+
+	column Pais
+		dataType: string
+		lineageTag: aa19793e-7347-4579-874b-6aa114275835
+		summarizeBy: none
+		sourceColumn: Pais
+
+	column Cultivo
+		dataType: string
+		lineageTag: ab0277f5-79dc-415b-a34a-ecfed46b810d
+		summarizeBy: none
+		sourceColumn: Cultivo
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: cf84b447-c8f9-473e-94f6-9655c87186f0
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Escenario
+		dataType: string
+		lineageTag: 112e214e-5681-4a8e-81d6-696f5f6f7d58
+		summarizeBy: none
+		sourceColumn: Escenario
+		sortByColumn: Escenario_Orden
+
+	column Escenario_Orden
+		dataType: int64
+		isHidden
+		lineageTag: e7d90016-ba13-46a9-926e-59d04331d0fc
+		summarizeBy: none
+		sourceColumn: Escenario_Orden
+
+	column Cambio_Area_pct
+		dataType: double
+		lineageTag: ee5c48b4-a241-4188-ad2b-821ed97f71c4
+		summarizeBy: none
+		sourceColumn: Cambio_Area_pct
+
+	column Cambio_Insumos_pct
+		dataType: double
+		lineageTag: d6370007-6f82-4136-9230-3b13860f4127
+		summarizeBy: none
+		sourceColumn: Cambio_Insumos_pct
+
+	column Produccion_Estimada_t
+		dataType: double
+		formatString: #,0
+		lineageTag: 8d004271-6974-4cc7-be0e-17288361bc25
+		summarizeBy: none
+		sourceColumn: Produccion_Estimada_t
+
+	column Fecha_Modelo
+		dataType: dateTime
+		lineageTag: 62ec80a6-fbb9-4cd4-8273-d9ef7fd62451
+		summarizeBy: none
+		sourceColumn: Fecha_Modelo
+
+	column Modelo
+		dataType: string
+		lineageTag: 4b03dda8-1238-4364-8434-85a546522dc6
+		summarizeBy: none
+		sourceColumn: Modelo
+
+	column Origen
+		dataType: string
+		lineageTag: bdb10ef2-8962-4238-9f56-8ee997f938a6
+		summarizeBy: none
+		sourceColumn: Origen
+
+	partition Fact_Escenarios = m
+		mode: import
+		source =
+				let
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\powerbi_scenarios.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+					Tipos = Table.TransformColumnTypes(Encabezados, {
+						{"Pais", type text}, {"Cultivo", type text}, {"Anio", Int64.Type}, {"Escenario", type text},
+						{"Escenario_Orden", Int64.Type}, {"Cambio_Area_pct", type number}, {"Cambio_Insumos_pct", type number},
+						{"Produccion_Estimada_t", type number}, {"Fecha_Modelo", type datetime}, {"Modelo", type text}, {"Origen", type text}
+					}, "en-US")
+				in
+					Tipos
+

@@ -3711,3 +3711,8 @@ No se encontró la columna Other pesticides nes
 
 >>> Modelo Ganador Seleccionado: DecisionTreeRegressor con parámetros {'model_type': 'decision_tree', 'max_depth': 10} <<<
   -> [Complete Pipeline] Usando dataset limpio pre-existente para predicción. Omitiendo transformación maestro.
+  -> [Model Selection] Correlación promedio (spearman): 0.7934
+  -> [Model Selection] Rango de aceptación objetivo: [0.7434, 0.8434]
+
+--- Iniciando Evaluación de Candidatos de Regresión ---
+  - Error evaluando AdvancedRegressionModel(polynomial, degree=3, transformation=log): Input contains infinity or a value too large for dtype('float64').

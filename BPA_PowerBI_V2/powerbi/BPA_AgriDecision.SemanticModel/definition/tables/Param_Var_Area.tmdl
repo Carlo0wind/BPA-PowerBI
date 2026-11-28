@@ -1,0 +1,16 @@
+table Param_Var_Area
+	lineageTag: bbb3b5b0-e3b4-5457-a164-eee9cde27b7b
+
+	column Var_Area
+		dataType: double
+		formatString: 0%
+		lineageTag: 33680495-1d52-5bf3-98b7-5d535636f3d1
+		summarizeBy: none
+		sourceColumn: [Var_Area]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Param_Var_Area = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(-0.30, 0.30, 0.05), "Var_Area", ROUND([Value], 2))
+

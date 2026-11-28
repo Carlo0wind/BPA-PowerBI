@@ -1,0 +1,13 @@
+﻿Fecha_Ejecucion,Modelo,Feature,Importancia,Ranking
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Monoammonium phosphate (MAP),0.43048699953141295,1
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Insecticides,0.23725849898666887,2
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Area Cosechada (ha),0.2363006692975928,3
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Potassium sulphate (sulphate of potash) (SOP),0.05119341367807062,4
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Diammonium phosphate (DAP),0.013012998709311338,5
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Urea,0.011119357309962245,6
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Herbicides,0.009867253253752286,7
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Ammonium nitrate (AN),0.005960663329308868,8
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Fungicides and Bactericides,0.0017773567114198238,9
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Potassium chloride (muriate of potash) (MOP),0.001294759251918806,10
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Superphosphates above 35%,0.0012707604712873753,11
+2026-11-25 01:55:36,DecisionTreeRegressor (Arbol de Decision),Ammonium sulphate,0.00045726946929390696,12

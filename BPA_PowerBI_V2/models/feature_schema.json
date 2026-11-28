@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Area Cosechada (ha)",
+    "label": "Área cosechada",
+    "dtype": "float64",
+    "unit": "ha",
+    "preprocessing": "área cosechada",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 45906902.0
+  },
+  {
+    "name": "Diammonium phosphate (DAP)",
+    "label": "Fosfato diamónico",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 205098.8994027219
+  },
+  {
+    "name": "Urea",
+    "label": "Urea",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 533916.7134933798
+  },
+  {
+    "name": "Ammonium sulphate",
+    "label": "Sulfato de amonio",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 271655.6039192465
+  },
+  {
+    "name": "Monoammonium phosphate (MAP)",
+    "label": "Fosfato monoamónico",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 453612.06195314374
+  },
+  {
+    "name": "Ammonium nitrate (AN)",
+    "label": "Nitrato de amonio",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 188414.29612823433
+  },
+  {
+    "name": "Potassium chloride (muriate of potash) (MOP)",
+    "label": "Cloruro de potasio",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 2691008.941738261
+  },
+  {
+    "name": "Herbicides",
+    "label": "Herbicidas",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 85961.1299476767
+  },
+  {
+    "name": "Insecticides",
+    "label": "Insecticidas",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 27519.27576093031
+  },
+  {
+    "name": "Potassium sulphate (sulphate of potash) (SOP)",
+    "label": "Sulfato de potasio",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 24402.029026255674
+  },
+  {
+    "name": "Fungicides and Bactericides",
+    "label": "Fungicidas y bactericidas",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 32884.26241209799
+  },
+  {
+    "name": "Superphosphates above 35%",
+    "label": "Superfosfatos de más del 35 %",
+    "dtype": "float64",
+    "unit": "t",
+    "preprocessing": "cantidad nacional × área cosechada / área total en ha",
+    "online_transform": "identidad",
+    "minimum": 0.0,
+    "maximum": 349980.3111731111
+  }
+]

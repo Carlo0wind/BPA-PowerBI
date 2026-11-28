@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "v1_overview",
+    "v5_comparison",
+    "v5_decision",
+    "comp_detail",
+    "tt_comparison"
+  ],
+  "activePageName": "v1_overview"
+}

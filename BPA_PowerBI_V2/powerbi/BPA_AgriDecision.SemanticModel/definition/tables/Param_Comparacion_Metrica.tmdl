@@ -1,0 +1,21 @@
+table Param_Comparacion_Metrica
+	lineageTag: 7741909a-3081-488d-9f92-6dcb1ccad7e9
+
+	column Valor
+		dataType: string
+		lineageTag: 3ce6d817-bd02-4bcc-bf95-f233e46bf165
+		summarizeBy: none
+		sourceColumn: Valor
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		lineageTag: d2d3ffc2-cf45-4a0d-ab25-30b12e233b36
+		summarizeBy: none
+		sourceColumn: Orden
+
+	partition Param_Comparacion_Metrica = m
+		mode: import
+		source = #table(type table [Valor = text, Orden = Int64.Type], { { "R2", 0 }, { "RMSE (t)", 1 } })
+

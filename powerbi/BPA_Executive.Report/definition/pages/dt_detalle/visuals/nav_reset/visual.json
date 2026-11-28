@@ -3,16 +3,27 @@
   "name": "nav_reset",
   "position": {
     "x": 6,
-    "y": 664,
-    "z": 130,
-    "height": 42,
-    "width": 72,
-    "tabOrder": 130
+    "y": 666,
+    "z": 135,
+    "height": 40,
+    "width": 84,
+    "tabOrder": 135
   },
   "visual": {
     "visualType": "actionButton",
     "objects": {
       "icon": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
         {
           "properties": {
             "shapeType": {
@@ -22,6 +33,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
@@ -34,7 +48,11 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "text": {
               "expr": {
                 "Literal": {
@@ -56,7 +74,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -80,6 +98,13 @@
                   "Value": "'center'"
                 }
               }
+            },
+            "verticalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'middle'"
+                }
+              }
             }
           },
           "selector": {
@@ -96,13 +121,17 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "fillColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1A3A5C'"
+                      "Value": "'#9E1B15'"
                     }
                   }
                 }
@@ -130,13 +159,17 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "lineColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#33557A'"
+                      "Value": "'#D8261E'"
                     }
                   }
                 }
@@ -216,7 +249,7 @@
             "bookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'bm_vista_ejecutiva'"
+                  "Value": "'bm_vista_eda'"
                 }
               }
             }

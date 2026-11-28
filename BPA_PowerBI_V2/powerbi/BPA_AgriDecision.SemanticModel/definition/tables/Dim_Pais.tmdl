@@ -1,0 +1,49 @@
+table Dim_Pais
+	lineageTag: 01d5facc-e2b1-5a5e-b147-f5431de7e7ea
+
+	column Pais
+		dataType: string
+		lineageTag: 5a754b8d-9ec5-5932-8865-70c85c4efa58
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subregion
+		dataType: string
+		lineageTag: 98c9fdf6-fad0-5602-9187-d3e4984f5a71
+		summarizeBy: none
+		sourceColumn: Subregion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Codigo_ISO3
+		dataType: string
+		lineageTag: 7861fa86-bcb4-5a03-80fb-f56b5cd6d490
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Codigo_ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Pais = m
+		mode: import
+		source =
+				let
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+					SoloPais = Table.Distinct(Table.SelectColumns(Encabezados, {"Pais"})),
+					ConSubregion = Table.AddColumn(SoloPais, "Subregion", each if [Pais] = "United States of America" or [Pais] = "Mexico" then "Norteamérica" else "Sudamérica", type text),
+					ConISO = Table.AddColumn(ConSubregion, "Codigo_ISO3", each
+						if [Pais] = "Brazil" then "BRA"
+						else if [Pais] = "United States of America" then "USA"
+						else if [Pais] = "Mexico" then "MEX"
+						else if [Pais] = "Colombia" then "COL"
+						else if [Pais] = "Peru" then "PER"
+						else if [Pais] = "Ecuador" then "ECU"
+						else [Pais], type text),
+					Tipos = Table.TransformColumnTypes(ConISO, {{"Pais", type text}, {"Subregion", type text}, {"Codigo_ISO3", type text}})
+				in
+					Tipos
+

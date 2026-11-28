@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Vista EDA (Reset)",
+  "name": "bm_vista_eda",
+  "options": {
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "p01_eda",
+    "sections": {
+      "p01_eda": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

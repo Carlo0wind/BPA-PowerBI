@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
   "displayName": "Solo Validación (Hold-out)",
   "name": "bm_solo_validacion",
   "options": {
@@ -7,13 +7,13 @@
   },
   "explorationState": {
     "version": "1.0",
-    "activeSection": "p02_model",
+    "activeSection": "p03_model",
     "sections": {
-      "p02_model": {
+      "p03_model": {
         "filters": {
           "byExpr": [
             {
-              "name": "Filter9a6b0b42ccef8a52ffc05045",
+              "name": "Filter9f3273d1eab15e20f8854967",
               "type": "Categorical",
               "filter": {
                 "Version": 2,

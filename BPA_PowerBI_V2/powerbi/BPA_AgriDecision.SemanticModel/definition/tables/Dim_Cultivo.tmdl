@@ -1,0 +1,30 @@
+table Dim_Cultivo
+	lineageTag: 96914a22-7db8-56e2-a3a2-3d332105bae1
+
+	column Cultivo
+		dataType: string
+		lineageTag: 4371dc2e-b828-5dce-9169-82ac5a99aa68
+		summarizeBy: none
+		sourceColumn: Cultivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Grupo
+		dataType: string
+		lineageTag: 1001a7dc-e380-5051-b31c-e830d7d0a1c4
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Cultivo = m
+		mode: import
+		source =
+				let
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+					Distintos = Table.Distinct(Table.SelectColumns(Encabezados, {"Cultivo", "Grupo"}), {"Cultivo"}),
+					Tipos = Table.TransformColumnTypes(Distintos, {{"Cultivo", type text}, {"Grupo", type text}})
+				in
+					Tipos
+

@@ -1,0 +1,60 @@
+relationship 24995b96-0376-5e97-918d-81a3279a99e3
+	fromColumn: Fact_Predicciones.Pais
+	toColumn: Dim_Pais.Pais
+
+relationship 84614837-c771-5e54-9878-d59ba2f7617f
+	fromColumn: Fact_Predicciones.Cultivo
+	toColumn: Dim_Cultivo.Cultivo
+
+relationship a7d6d0b4-9b6d-514c-aa0d-ce389f2fb594
+	fromColumn: Fact_Predicciones.Anio
+	toColumn: Dim_Anio.Anio
+
+relationship 1798a8ee-4db2-504e-84cf-2554a144ebc8
+	fromColumn: Fact_Predicciones.Fecha_Ejecucion
+	toColumn: Dim_Ejecucion.Fecha_Ejecucion
+
+relationship 361a79cf-697e-5b20-b110-dc29016200a9
+	fromColumn: Fact_Factores.Pais
+	toColumn: Dim_Pais.Pais
+
+relationship ec154d47-7698-52d7-a28d-d8d91848c1cc
+	fromColumn: Fact_Factores.Cultivo
+	toColumn: Dim_Cultivo.Cultivo
+
+relationship 959dbe54-2b8e-56d2-8f0c-5ca6b246b82f
+	fromColumn: Fact_Factores.Anio
+	toColumn: Dim_Anio.Anio
+
+relationship 16b19dfd-567c-573a-a011-62dae8a8b791
+	fromColumn: Fact_Metricas_Modelo.Fecha_Ejecucion
+	toColumn: Dim_Ejecucion.Fecha_Ejecucion
+
+relationship 755e6ccc-feee-5a57-9acd-2ae80f3f863e
+	fromColumn: Fact_Candidatos_Modelo.Fecha_Ejecucion
+	toColumn: Dim_Ejecucion.Fecha_Ejecucion
+
+relationship 95a05af5-4437-5564-982b-ab02b0aa94e7
+	fromColumn: Fact_Feature_Importance.Fecha_Ejecucion
+	toColumn: Dim_Ejecucion.Fecha_Ejecucion
+
+relationship Comparacion_Variante
+	fromColumn: Fact_Comparacion.Variante
+	toColumn: Dim_Comparacion_Variante.Variante
+
+relationship Comparacion_Target
+	fromColumn: Fact_Comparacion.Target
+	toColumn: Dim_Comparacion_Target.Target
+
+relationship Escenario_Pais
+	fromColumn: Fact_Escenarios.Pais
+	toColumn: Dim_Pais.Pais
+
+relationship Escenario_Cultivo
+	fromColumn: Fact_Escenarios.Cultivo
+	toColumn: Dim_Cultivo.Cultivo
+
+relationship Escenario_Anio
+	fromColumn: Fact_Escenarios.Anio
+	toColumn: Dim_Anio.Anio
+

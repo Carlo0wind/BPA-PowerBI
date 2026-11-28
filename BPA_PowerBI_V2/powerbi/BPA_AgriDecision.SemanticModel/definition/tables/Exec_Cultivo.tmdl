@@ -1,0 +1,40 @@
+table Exec_Cultivo
+	lineageTag: 084d7d9f-4f34-5e1e-a1a1-27621154d947
+
+	measure 'Participacion Cultivo %' = SUM ( Exec_Cultivo[Participacion] )
+		formatString: 0%
+		lineageTag: a94aee9a-10e8-58bd-99f4-e907f3187cc2
+
+	column Cultivo
+		dataType: string
+		lineageTag: 04a3e23b-5489-521f-b618-ea7abd3381f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Cultivo]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 2240fcc5-a5f0-52c9-9b61-e76d12c1f2ab
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participacion
+		dataType: double
+		lineageTag: f251888c-a2a2-51d1-b444-5bbea28d9e50
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Participacion]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Exec_Cultivo = calculated
+		mode: import
+		source = DATATABLE ( "Cultivo", STRING, "Orden", INTEGER, "Participacion", DOUBLE, { { "Caña de azúcar", 1, 0.432 }, { "Maíz", 2, 0.235 }, { "Soya", 3, 0.101 }, { "Otros cultivos", 4, 0.232 } } )
+

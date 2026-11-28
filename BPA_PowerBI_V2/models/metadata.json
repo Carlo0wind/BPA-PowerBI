@@ -1,0 +1,54 @@
+{
+  "model_version": "f911a96c54bf0cd5d1758155c8ec9d2361f252a938531c5298d6d2f46db117cc",
+  "algorithm": "DecisionTreeRegressor",
+  "parameters": {
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 10,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 42,
+    "splitter": "best"
+  },
+  "target": "Produccion (t)",
+  "unit": "t",
+  "log_target": false,
+  "grain": "país, año, cultivo",
+  "trained_at": "2026-11-25 01:52:38",
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.1"
+  },
+  "countries": [
+    "Brazil",
+    "Colombia",
+    "Ecuador",
+    "Mexico",
+    "Peru",
+    "United States of America"
+  ],
+  "years": [
+    2002,
+    2024
+  ],
+  "refit_rows": 10185,
+  "evaluation": {
+    "kind": "validación interna aleatoria 80/20",
+    "rows": 2037,
+    "r2": 0.9065680160089316,
+    "rmse_t": 11681647.981481504,
+    "source": "BPA-TF-G1-Notebook_v2.ipynb; SHA256=6389137952233df28b52c8943827cd568941ca81fa42f9fafef46fd4617061c0; celda 34; validación interna"
+  },
+  "source": "FAOSTAT",
+  "limitations": [
+    "Selección de variables previa al split",
+    "Asignación de insumos proporcional al área",
+    "Sin prueba temporal independiente"
+  ]
+}

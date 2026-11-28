@@ -1,0 +1,12 @@
+[theme]
+base = "light"
+primaryColor = "#32845B"
+backgroundColor = "#F4F7F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#17342D"
+font = "'Segoe UI', 'Segoe UI Variable', helvetica, arial, sans-serif"
+headingFont = "'Segoe UI Semibold', 'Segoe UI', helvetica, arial, sans-serif"
+
+[browser]
+gatherUsageStats = false
+

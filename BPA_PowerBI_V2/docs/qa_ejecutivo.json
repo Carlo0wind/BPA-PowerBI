@@ -1,0 +1,36 @@
+{
+  "cobertura": {
+    "filas": 10185,
+    "paises": 6,
+    "anios": 23,
+    "cultivos": 92,
+    "grupos": 10,
+    "anio_min": 2002,
+    "anio_max": 2024,
+    "paises_reales": [
+      "Brazil",
+      "Colombia",
+      "Ecuador",
+      "Mexico",
+      "Peru",
+      "United States of America"
+    ]
+  },
+  "holdout": {
+    "modelo": "DecisionTreeRegressor (Arbol de Decision)",
+    "r2": 0.9065680160089316,
+    "mae_t": 1224388.549141932,
+    "rmse_t": 11681647.981481504,
+    "wape_pct": 29.326445838296024,
+    "n": 2037
+  },
+  "granularidad_unica": {
+    "pais_anio_cultivo": true
+  },
+  "pendientes": [
+    "baseline comparativo",
+    "validación cronológica",
+    "capacidad y compromisos internos",
+    "intervalos predictivos calibrados"
+  ]
+}

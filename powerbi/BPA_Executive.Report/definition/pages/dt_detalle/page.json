@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F4F6F9'"
+                    "Value": "'#F4F5F7'"
                   }
                 }
               }
@@ -49,7 +49,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#0F2744'"
+                    "Value": "'#171C23'"
                   }
                 }
               }
@@ -67,7 +67,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#E2E8F0'"
+                    "Value": "'#DCE1E8'"
                   }
                 }
               }
@@ -80,12 +80,12 @@
   "type": "Drillthrough",
   "visibility": "HiddenInViewMode",
   "pageBinding": {
-    "name": "d459b447-0b1f-5e33-9d44-4a57129e455b",
+    "name": "9de95e3d-34eb-5937-a2fb-691623c8ee2e",
     "type": "Drillthrough",
     "parameters": [
       {
-        "name": "Param_Filterbfae54d778bf75c6e71e70a0",
-        "boundFilter": "Filterbfae54d778bf75c6e71e70a0",
+        "name": "Param_Filter76705d443bbe13b21cad2d25",
+        "boundFilter": "Filter76705d443bbe13b21cad2d25",
         "fieldExpr": {
           "Column": {
             "Expression": {
@@ -98,8 +98,8 @@
         }
       },
       {
-        "name": "Param_Filter355f27ade422ad099fd2f363",
-        "boundFilter": "Filter355f27ade422ad099fd2f363",
+        "name": "Param_Filter5bb40534f474b76f76f5bebd",
+        "boundFilter": "Filter5bb40534f474b76f76f5bebd",
         "fieldExpr": {
           "Column": {
             "Expression": {
@@ -116,7 +116,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "Filterbfae54d778bf75c6e71e70a0",
+        "name": "Filter76705d443bbe13b21cad2d25",
         "field": {
           "Column": {
             "Expression": {
@@ -131,7 +131,7 @@
         "howCreated": "Drillthrough"
       },
       {
-        "name": "Filter355f27ade422ad099fd2f363",
+        "name": "Filter5bb40534f474b76f76f5bebd",
         "field": {
           "Column": {
             "Expression": {

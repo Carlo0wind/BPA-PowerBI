@@ -1,0 +1,23 @@
+:root { color-scheme: light; }
+html, body, [class*="stApp"] { font-family: "Segoe UI", Inter, sans-serif; }
+.stApp { background: #F4F7F5; color: #17342D; }
+div[data-testid="stMainBlockContainer"] { max-width: 1420px; padding-top: 2.5rem; padding-bottom: 3rem; }
+div[data-testid="stSidebar"] { background: #153E35; }
+div[data-testid="stSidebar"] * { color: #F4F7F5; }
+div[data-testid="stSidebar"] [role="radiogroup"] label { border-radius: 6px; padding: .35rem .55rem; }
+div[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background: #32845B; }
+h1 { font-size: clamp(1.65rem, 3vw, 2rem) !important; letter-spacing: -.025em; line-height: 1.15; }
+h2 { font-size: 1.3rem !important; }
+h3 { font-size: 1.05rem !important; }
+div[data-testid="stMetric"] { background: white; border: 1px solid #DFE7E3; border-radius: 8px; padding: 1rem 1.15rem; }
+div[data-testid="stMetricValue"] { color: #153E35; font-size: clamp(1.65rem, 2.6vw, 2.35rem); }
+div[data-testid="stForm"] { border: 1px solid #DFE7E3; border-radius: 8px; background: #fff; }
+.stButton button[kind="primary"], .stFormSubmitButton button[kind="primary"] { background: #32845B; border-color: #32845B; }
+.stButton button[kind="primary"]:hover, .stFormSubmitButton button[kind="primary"]:hover { background: #246C48; border-color: #246C48; }
+button:focus-visible, input:focus-visible, [role="radio"]:focus-visible { outline: 3px solid #D9A441 !important; outline-offset: 2px; }
+.ap-kicker { color: #32845B; font-size: .8rem; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; margin: 0 0 .45rem; }
+.ap-subtitle { color: #64776E; font-size: 1rem; margin: -.35rem 0 1.25rem; }
+.ap-empty { background: #fff; border: 1px dashed #B3CEB5; border-radius: 8px; padding: 2rem 1.5rem; color: #33493F; }
+.ap-empty strong { display: block; color: #153E35; font-size: 1.1rem; margin-bottom: .4rem; }
+.ap-divider { border-bottom: 1px solid #DFE7E3; margin: .7rem 0 1rem; }
+@media (max-width: 800px) { div[data-testid="stMainBlockContainer"] { padding-left: 1rem; padding-right: 1rem; } }

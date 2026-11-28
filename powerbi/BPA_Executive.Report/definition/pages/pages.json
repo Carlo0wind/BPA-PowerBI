@@ -1,14 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "p01_exec",
-    "p02_model",
-    "p03_crops",
-    "p04_country",
-    "p05_drivers",
-    "p06_scenarios",
+    "p00_portada",
+    "p01_eda",
+    "p02_drivers",
+    "p03_model",
+    "p04_crops",
+    "p05_country",
     "tt_resumen",
     "dt_detalle"
   ],
-  "activePageName": "p01_exec"
+  "activePageName": "p01_eda"
 }

@@ -1,0 +1,66 @@
+table Exec_Pais
+	lineageTag: 523cb524-daa3-5f50-9480-224e2fae8c5a
+
+	measure 'Participacion Pais %' = SUM ( Exec_Pais[Participacion] )
+		formatString: 0.0%
+		lineageTag: b186f49b-ae5f-511c-ac0f-60d2c9394fd1
+
+	measure 'Volatilidad Pais %' = SUM ( Exec_Pais[Volatilidad] )
+		formatString: 0.0%
+		lineageTag: 1cdc9171-fb22-5afa-8eb2-630b19373914
+
+	measure 'Error Prediccion Pais %' = SUM ( Exec_Pais[Error] )
+		formatString: 0%
+		lineageTag: d6fdda3d-bca7-5c99-80f8-0bf00f35262f
+
+	column Pais
+		dataType: string
+		lineageTag: bc7f5781-515c-5c64-91ae-80dc25287c49
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Pais]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ff062aa-8b57-5ff3-b5e0-6f2d1295dac4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participacion
+		dataType: double
+		lineageTag: a98a7df0-dce6-5a63-8735-fe9b81305330
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Participacion]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volatilidad
+		dataType: double
+		lineageTag: feaf0590-4ebb-5c58-9d57-654644a0d729
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Volatilidad]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Error
+		dataType: double
+		lineageTag: c7610110-c77d-5c81-bc29-ef358d4ff358
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Error]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Exec_Pais = calculated
+		mode: import
+		source = DATATABLE ( "Pais", STRING, "Orden", INTEGER, "Participacion", DOUBLE, "Volatilidad", DOUBLE, "Error", DOUBLE, { { "Brasil", 1, 0.506, 0.218, 0.168 }, { "EE. UU.", 2, 0.362, 0.113, 0.354 }, { "México", 3, 0.069, 0.107, 0.309 }, { "Colombia", 4, 0.033, 0.082, 0.9 }, { "Perú", 5, 0.017, 0.19, 0.906 }, { "Ecuador", 6, 0.012, 0.146, 1.042 } } )
+
