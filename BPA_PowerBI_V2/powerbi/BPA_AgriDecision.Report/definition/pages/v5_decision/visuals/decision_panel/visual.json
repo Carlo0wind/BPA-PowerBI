@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "decision_panel",
   "position": {
-    "x": 694,
-    "y": 208,
+    "x": 112,
+    "y": 476,
     "z": 18000,
-    "height": 372,
-    "width": 566,
+    "height": 125,
+    "width": 1148,
     "tabOrder": 18000
   },
   "visual": {
@@ -19,144 +19,86 @@
               {
                 "textRuns": [
                   {
-                    "value": "DECISIÓN PROPUESTA",
+                    "value": "Planificar",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8.5pt",
-                      "color": "#32845b"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Piloto en 2 mercados",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "18pt",
-                      "color": "#17342d"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "1   Qué",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
-                      "color": "#153e35"
+                      "color": "#153E35",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               },
               {
                 "textRuns": [
                   {
-                    "value": "Usar la producción base estimada en la planificación logística y comercial.",
+                    "value": "Usa el volumen base para dimensionar almacenamiento y transporte en la campaña de referencia.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#33493f"
+                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#17342D",
+                      "fontWeight": "normal"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               },
               {
                 "textRuns": [
                   {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "2   Dónde",
+                    "value": "Priorizar",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
-                      "color": "#153e35"
+                      "color": "#153E35",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               },
               {
                 "textRuns": [
                   {
-                    "value": "Brasil y México: los mercados con menor error.",
+                    "value": "Empieza el piloto logístico en los segmentos de mayor volumen que cuenten con datos de calidad.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#33493f"
+                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#17342D",
+                      "fontWeight": "normal"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               },
               {
                 "textRuns": [
                   {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "3   Cuándo ampliar",
+                    "value": "Validar",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI Semibold",
+                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "11pt",
-                      "color": "#153e35"
+                      "color": "#153E35",
+                      "fontWeight": "bold"
                     }
                   }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               },
               {
                 "textRuns": [
                   {
-                    "value": "Tras acertar con años futuros y lograr un simulador coherente.",
+                    "value": "Contrasta con datos de campo los segmentos de mayor error antes de comprometer capacidad.",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#33493f"
+                      "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+                      "fontSize": "10pt",
+                      "color": "#17342D",
+                      "fontWeight": "normal"
                     }
                   }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "No usar para: pronósticos comerciales · dosis de insumos · cálculo de ROI",
-                    "textStyle": {
-                      "fontWeight": "bold",
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "9.5pt",
-                      "color": "#c65353"
-                    }
-                  }
-                ]
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }

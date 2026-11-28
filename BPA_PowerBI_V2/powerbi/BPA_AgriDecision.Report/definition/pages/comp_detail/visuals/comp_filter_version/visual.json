@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Fact_Comparacion.Version",
-              "nativeQueryRef": "Version"
+              "nativeQueryRef": "Version",
+              "active": true
             }
           ]
         }

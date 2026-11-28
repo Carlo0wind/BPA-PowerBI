@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "comp_view_detail",
   "position": {
-    "x": 824,
-    "y": 596,
+    "x": 1030,
+    "y": 605,
     "z": 850,
-    "height": 52,
-    "width": 210,
+    "height": 51,
+    "width": 230,
     "tabOrder": 850
   },
   "visual": {
@@ -56,7 +56,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ver heatmap y detalle'"
+                  "Value": "'Parámetros y detalle'"
                 }
               }
             },

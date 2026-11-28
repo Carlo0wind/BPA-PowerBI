@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["pRutaProyecto", "Fact_Predicciones", "Fact_Factores", "Fact_Metricas_Modelo", "Fact_Candidatos_Modelo", "Fact_Feature_Importance", "Dim_Pais", "Dim_Cultivo", "Dim_Ejecucion"]
+annotation PBI_QueryOrder = ["pRutaProyecto","Fact_Predicciones","Fact_Factores","Fact_Metricas_Modelo","Fact_Candidatos_Modelo","Fact_Feature_Importance","Dim_Pais","Dim_Cultivo","Dim_Ejecucion","Fact_Comparacion","Fact_Correlacion","Fact_Validacion","Fact_Escenarios","Dim_Comparacion_Variante","Dim_Comparacion_Target","Param_Comparacion_Metrica"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
@@ -35,17 +35,14 @@ ref table Exec_Cultivo
 ref table Exec_Factor_Peso
 ref table Exec_Factor_Relacion
 ref table Exec_Escenario
+ref table Fact_Comparacion
+ref table Dim_Comparacion_Variante
+ref table Dim_Comparacion_Target
+ref table Param_Comparacion_Metrica
+ref table Fact_Correlacion
+ref table Fact_Validacion
+ref table Fact_Escenarios
+ref table Escenarios_Streamlit
 
 ref cultureInfo es-ES
-
-
-ref table Fact_Comparacion
-
-ref table Dim_Comparacion_Variante
-
-ref table Dim_Comparacion_Target
-
-ref table Param_Comparacion_Metrica
-
-
 

@@ -31,7 +31,7 @@ table Dim_Pais
 		mode: import
 		source =
 				let
-					Origen = Csv.Document(File.Contents(pRutaProyecto & "\outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 					SoloPais = Table.Distinct(Table.SelectColumns(Encabezados, {"Pais"})),
 					ConSubregion = Table.AddColumn(SoloPais, "Subregion", each if [Pais] = "United States of America" or [Pais] = "Mexico" then "Norteamérica" else "Sudamérica", type text),

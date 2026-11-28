@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "nav_v1_overview",
   "position": {
     "x": 10,
     "y": 110,
-    "z": 9000,
+    "z": 5000,
     "height": 68,
     "width": 72,
-    "tabOrder": 9000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "actionButton",
@@ -56,7 +56,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'01\nPanorama'"
+                  "Value": "'01\nResumen'"
                 }
               }
             },
@@ -74,7 +74,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "8.5D"
                 }
               }
             },
@@ -131,7 +131,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#245B4F'"
+                      "Value": "'#153E35'"
                     }
                   }
                 }

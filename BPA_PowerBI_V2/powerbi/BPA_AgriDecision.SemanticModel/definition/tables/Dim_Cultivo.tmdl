@@ -21,7 +21,7 @@ table Dim_Cultivo
 		mode: import
 		source =
 				let
-					Origen = Csv.Document(File.Contents(pRutaProyecto & "\outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 					Distintos = Table.Distinct(Table.SelectColumns(Encabezados, {"Cultivo", "Grupo"}), {"Cultivo"}),
 					Tipos = Table.TransformColumnTypes(Distintos, {{"Cultivo", type text}, {"Grupo", type text}})

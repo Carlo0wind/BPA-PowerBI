@@ -1,10 +1,10 @@
-pandas
+pandas==3.1.1
 numpy
-scikit-learn
+scikit-learn==1.9.1
 scipy
-xgboost
+xgboost==3.4.1
 matplotlib
 seaborn
 joblib
-streamlit
+streamlit==1.67.0
 altair

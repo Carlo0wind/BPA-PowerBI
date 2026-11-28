@@ -73,7 +73,9 @@ table Tabla_Medidas
 		lineageTag: d6e09b0a-ce7f-5265-b95c-128c21a15aad
 
 	/// Precisión global (1 - WAPE).
-	measure 'Precision Modelo %' = 1 - [WAPE %]
+	measure 'Precision Modelo %' =
+			VAR Wape = [WAPE %]
+			RETURN IF ( NOT ISBLANK ( Wape ), 1 - Wape )
 		formatString: 0.0%
 		displayFolder: 02_Precision_y_Error
 		lineageTag: dbc87a7e-1e11-5640-9ae6-43a09f39569e
@@ -92,9 +94,9 @@ table Tabla_Medidas
 			VAR MediaReal = AVERAGE ( Fact_Predicciones[Produccion_Real_t] )
 			VAR SS_Res = SUMX ( Fact_Predicciones, ( Fact_Predicciones[Produccion_Real_t] - Fact_Predicciones[Produccion_Predicha_t] ) ^ 2 )
 			VAR SS_Tot = SUMX ( Fact_Predicciones, ( Fact_Predicciones[Produccion_Real_t] - MediaReal ) ^ 2 )
-			RETURN
-				1 - DIVIDE ( SS_Res, SS_Tot )
-		formatString: 0.0%
+			VAR Cociente = DIVIDE ( SS_Res, SS_Tot )
+			RETURN IF ( NOT ISBLANK ( Cociente ), 1 - Cociente )
+		formatString: 0.0000
 		displayFolder: 02_Precision_y_Error
 		lineageTag: 0487d7c8-f8b6-55e8-b68e-3e4c5f527611
 
@@ -151,7 +153,7 @@ table Tabla_Medidas
 					Fact_Metricas_Modelo[Fecha_Ejecucion] = UltMet,
 					Fact_Metricas_Modelo[Conjunto] = "Validacion_holdout_seleccion"
 				)
-		formatString: 0.0%
+		formatString: 0.0000
 		displayFolder: 03_Gobierno_ML
 		lineageTag: e4059d58-5149-575e-9533-1748734bb9f7
 
@@ -179,7 +181,7 @@ table Tabla_Medidas
 		lineageTag: fb903d43-d6e2-54f2-8aee-59c05f343405
 
 	measure 'R2 Candidato' = AVERAGE ( Fact_Candidatos_Modelo[R2] )
-		formatString: 0.0%
+		formatString: 0.0000
 		displayFolder: 03_Gobierno_ML
 		lineageTag: 1339299a-997a-50b9-a652-a4955f5705ed
 
@@ -308,7 +310,7 @@ table Tabla_Medidas
 
 	measure 'Badge Gobierno ML' =
 			"Modelo: " & [Modelo Ganador]
-				& "  •  R² Hold-out: " & FORMAT ( [R2 Holdout Oficial], "0.0%" )
+				& "  •  R² Hold-out: " & FORMAT ( [R2 Holdout Oficial], "0.0000" )
 				& "  •  Actualizado: " & FORMAT ( [Ultima Ejecucion], "yyyy-MM-dd HH:mm" )
 		displayFolder: 07_UI_Dinamica
 		lineageTag: 1a7fbc50-85cf-54d7-a35c-29bbcc5210a5
@@ -358,21 +360,13 @@ table Tabla_Medidas
 		lineageTag: fa2b62c5-b500-4f3f-a36b-113ed91f8326
 
 	/// Valor de la métrica seleccionada en el parámetro de campo.
-	measure 'Metrica Seleccionada (Valor)' =
-			SWITCH (
-			    SELECTEDVALUE ( 'Param_Metrica_Selector'[Param_Metrica_Selector], "Producción Real (t)" ),
-			    "Producción Real (t)", [Produccion Real (t)],
-			    "Producción Predicha (t)", [Produccion Predicha (t)],
-			    "WAPE %", [WAPE %],
-			    "Error Absoluto (t)", [Error Absoluto (t)],
-			    [Produccion Real (t)]
-			)
+	measure 'Metrica Seleccionada (Valor)' = SWITCH ( SELECTEDVALUE ( 'Param_Metrica_Selector'[Param_Metrica_Selector Order], 0 ), 1, [Produccion Predicha (t)], 2, [WAPE %], 3, [Error Absoluto (t)], [Produccion Real (t)] )
 		formatString: #,0.00
 		displayFolder: 07_UI_Dinamica
 		lineageTag: 915e7359-5131-485a-ad00-24c2e00d10e9
 
 	/// Título dinámico para visuales controlados por el selector de métricas.
-	measure 'Metrica Seleccionada (Titulo)' = SELECTEDVALUE ( 'Param_Metrica_Selector'[Param_Metrica_Selector], "Producción Real (t)" )
+	measure 'Metrica Seleccionada (Titulo)' = SWITCH ( SELECTEDVALUE ( 'Param_Metrica_Selector'[Param_Metrica_Selector Order], 0 ), 1, "Producción Predicha (t)", 2, "WAPE %", 3, "Error Absoluto (t)", "Producción Real (t)" )
 		displayFolder: 07_UI_Dinamica
 		lineageTag: 31e4e17b-f407-4b3a-a72d-bb249bffda42
 
@@ -392,6 +386,20 @@ table Tabla_Medidas
 	measure 'Caida Anual %' = VAR x = [Produccion Real YoY %] RETURN IF ( x < 0, x )
 		formatString: +0.0%;-0.0%
 		lineageTag: 7fab77ba-d1d3-5342-9025-838b85b4d88c
+
+	measure 'Variacion Ultimo Anio %' =
+			VAR Anio = MAX ( Dim_Anio[Anio] )
+			VAR Actual = CALCULATE ( [Produccion Real (t)], REMOVEFILTERS ( Dim_Anio ), Dim_Anio[Anio] = Anio )
+			VAR Previo = CALCULATE ( [Produccion Real (t)], REMOVEFILTERS ( Dim_Anio ), Dim_Anio[Anio] = Anio - 1 )
+			RETURN IF ( NOT ISBLANK ( Actual ), DIVIDE ( Actual - Previo, Previo ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01_Produccion
+		lineageTag: 2a60d053-e819-4f1d-a8e4-7dade6a2c962
+
+	measure 'Participacion Produccion Pais %' = DIVIDE ( [Produccion Real (t)], CALCULATE ( [Produccion Real (t)], ALLSELECTED ( Dim_Pais[Pais] ) ) )
+		formatString: 0.0%
+		displayFolder: 01_Produccion
+		lineageTag: 239942a1-52e2-4a4f-8a07-91fc3df755b3
 
 	column _Placeholder
 		dataType: int64

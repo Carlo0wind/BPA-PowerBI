@@ -1,0 +1,29 @@
+{
+  "consulta": "EVALUATE SELECTCOLUMNS(Escenarios_Streamlit, \"Escenario\", Escenarios_Streamlit[scenario_name], \"Identificador\", Escenarios_Streamlit[scenario_id], \"Produccion_t\", Escenarios_Streamlit[predicted_production_t], \"Diferencia_t\", Escenarios_Streamlit[delta_t])",
+  "resultado": [
+    {
+      "[Escenario]": "Base",
+      "[Identificador]": "46dd281d-7e51-4194-b4d6-2681a2fbfb94",
+      "[Produccion_t]": 1532836.347682119,
+      "[Diferencia_t]": 0
+    },
+    {
+      "[Escenario]": "Restricción",
+      "[Identificador]": "c44ecf18-726a-434a-851c-764cbdaf8448",
+      "[Produccion_t]": 1532836.347682119,
+      "[Diferencia_t]": 0
+    },
+    {
+      "[Escenario]": "Alternativa",
+      "[Identificador]": "7da29b76-69ce-441c-86eb-df30cfe3b588",
+      "[Produccion_t]": 1532836.347682119,
+      "[Diferencia_t]": 0
+    },
+    {
+      "[Escenario]": "Alta intensidad",
+      "[Identificador]": "9ed72a41-a601-4205-8fe7-ee28f136ad87",
+      "[Produccion_t]": 1532836.347682119,
+      "[Diferencia_t]": 0
+    }
+  ]
+}

@@ -4,9 +4,15 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# Los CSV de origen viven en la raíz del proyecto; se puede sobreescribir con BPA_DATA_DIR.
-DATA_DIR = Path(os.environ.get("BPA_DATA_DIR", BASE_DIR))
-OUTPUTS_DIR = BASE_DIR / "outputs"
+# El proyecto original conserva los CSV crudos junto a esta subcarpeta.
+# En una copia independiente se pueden colocar en data/raw o indicar BPA_DATA_DIR.
+LOCAL_RAW_DIR = BASE_DIR / "data" / "raw"
+data_override = os.environ.get("BPA_DATA_DIR")
+if data_override:
+    DATA_DIR = (BASE_DIR / Path(data_override).expanduser()).resolve()
+else:
+    DATA_DIR = LOCAL_RAW_DIR if LOCAL_RAW_DIR.is_dir() else BASE_DIR.parent
+OUTPUTS_DIR = BASE_DIR / "Outputs"
 MODELS_DIR = BASE_DIR / "models"
 LOGS_DIR = BASE_DIR / "Logs"
 PLOTS_DIR = LOGS_DIR / "Plots"

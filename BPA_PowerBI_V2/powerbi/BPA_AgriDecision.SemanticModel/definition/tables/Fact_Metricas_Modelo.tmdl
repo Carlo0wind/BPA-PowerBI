@@ -83,7 +83,7 @@ table Fact_Metricas_Modelo
 		mode: import
 		source =
 				let
-					Origen = Csv.Document(File.Contents(pRutaProyecto & "\outputs\model_metrics.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\model_metrics.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 					Tipos = Table.TransformColumnTypes(Encabezados, {
 						{"Fecha_Ejecucion", type datetime},
@@ -98,4 +98,6 @@ table Fact_Metricas_Modelo
 					}, "en-US")
 				in
 					Tipos
+
+	annotation PBI_ResultType = Table
 

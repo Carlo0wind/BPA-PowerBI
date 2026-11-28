@@ -92,7 +92,7 @@ table Fact_Predicciones
 		mode: import
 		source =
 				let
-					Origen = Csv.Document(File.Contents(pRutaProyecto & "\outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 					SinGrupo = Table.RemoveColumns(Encabezados, {"Grupo"}),
 					Tipos = Table.TransformColumnTypes(SinGrupo, {
@@ -109,4 +109,6 @@ table Fact_Predicciones
 					}, "en-US")
 				in
 					Tipos
+
+	annotation PBI_ResultType = Table
 

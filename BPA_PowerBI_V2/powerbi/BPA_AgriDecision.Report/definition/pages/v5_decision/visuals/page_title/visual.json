@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "page_title",
   "position": {
     "x": 112,
     "y": 34,
     "z": 4000,
     "height": 44,
-    "width": 790,
+    "width": 820,
     "tabOrder": 4000
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "¿Qué decidimos hoy?",
+                    "value": "¿Cómo usamos la estimación para decidir?",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Bold', wf_segoe-ui_bold, helvetica, arial, sans-serif",
                       "fontSize": "22pt",

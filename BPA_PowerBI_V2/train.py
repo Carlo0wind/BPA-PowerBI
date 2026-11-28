@@ -64,6 +64,8 @@ def main():
         # Preservar la misma Fecha_Ejecucion del entrenamiento actual para mantener relación con Dim_Ejecucion/Candidatos
         exec_ts = bundle.get("trained_at", run_ts)
         table = build_predictions_table(bundle, exec_ts)
+        table["Conjunto_Seleccion"] = "Entrenamiento"
+        table.loc[val_idx, "Conjunto_Seleccion"] = "Validacion"
         table.loc[val_idx, "Produccion_Predicha_t"] = val_pred_t
         val_real_t = table.loc[val_idx, "Produccion_Real_t"].to_numpy(dtype=float)
         val_err = val_pred_t - val_real_t
@@ -82,8 +84,11 @@ def main():
         print(metrics[["Conjunto", "N_Registros", "R2", "RMSE", "MAE", "WAPE_Pct"]].to_string(index=False))
         return
 
-    datasets = bp.cargar_datasets_crudos()
-    _, pipeline_modelado, pipeline_completo = bp.build_pipelines(datasets, verbose=args.verbose)
+    if args.skip_preprocessing:
+        pipeline_modelado = bp.build_model_pipeline(args.verbose)
+    else:
+        datasets = bp.cargar_datasets_crudos()
+        _, pipeline_modelado, pipeline_completo = bp.build_pipelines(datasets, verbose=args.verbose)
 
     # 1-2. Limpieza + selección/entrenamiento del modelo (n_jobs=1 en threading evita WinError 1455 con Power BI abierto)
     with joblib.parallel_backend("threading", n_jobs=1):
@@ -113,6 +118,7 @@ def main():
 
     bundle = {
         "model": selector.best_model_,
+        "holdout_model": holdout_model,
         "model_name": selector.best_name_,
         "params": selector.best_params_,
         "feature_columns": feature_cols,

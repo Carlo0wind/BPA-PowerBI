@@ -14,10 +14,11 @@ table Dim_Ejecucion
 		mode: import
 		source =
 				let
-					P = Table.SelectColumns(Table.PromoteHeaders(Csv.Document(File.Contents(pRutaProyecto & "\outputs\predictions.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]), {"Fecha_Ejecucion"}),
-					M = Table.SelectColumns(Table.PromoteHeaders(Csv.Document(File.Contents(pRutaProyecto & "\outputs\model_metrics.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]), {"Fecha_Ejecucion"}),
-					Unido = Table.Distinct(Table.Combine({P, M})),
-					Tipos = Table.TransformColumnTypes(Unido, {{"Fecha_Ejecucion", type datetime}}, "en-US")
+					Ejecuciones = List.Combine({
+						Fact_Predicciones[Fecha_Ejecucion], Fact_Metricas_Modelo[Fecha_Ejecucion],
+						Fact_Candidatos_Modelo[Fecha_Ejecucion], Fact_Feature_Importance[Fecha_Ejecucion]
+					}),
+					Distintas = List.Distinct(List.RemoveNulls(Ejecuciones))
 				in
-					Tipos
+					Table.FromList(Distintas, Splitter.SplitByNothing(), type table [Fecha_Ejecucion=datetime])
 

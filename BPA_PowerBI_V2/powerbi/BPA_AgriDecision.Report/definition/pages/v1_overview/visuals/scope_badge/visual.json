@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "scope_badge",
   "position": {
-    "x": 1040,
-    "y": 22,
+    "x": 957,
+    "y": 20,
     "z": 10000,
-    "height": 48,
-    "width": 220,
+    "height": 54,
+    "width": 303,
     "tabOrder": 10000
   },
   "visual": {
@@ -19,30 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "ALCANCE",
+                    "value": "6 países · FAOSTAT · 2002–2024",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "8.5pt",
-                      "fontWeight": "bold",
-                      "color": "#64776E"
+                      "fontSize": "10pt",
+                      "color": "#153E35",
+                      "fontWeight": "bold"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "right"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "6 países · 2002–2024",
-                    "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "11pt",
-                      "fontWeight": "bold",
-                      "color": "#153E35"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "right"
+                "horizontalTextAlignment": "left"
               }
             ]
           }

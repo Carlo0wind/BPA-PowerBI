@@ -1319,25 +1319,30 @@ class CompletePredictivePipeline(BaseEstimator, RegressorMixin):
 
         # 3. Ajustar el pipeline de modelado con el mejor selector de regresión
         self.model_pipeline.fit(X_train, y_train)
+        self.feature_columns_ = list(X_train.columns)
         return self
 
     def predict(self, X):
-        model_selector = self.model_pipeline.named_steps.get('Seleccion del Mejor Modelo')
-        if model_selector and self.clean_data_path:
-            self.logger.log("  -> [Complete Pipeline] Usando dataset limpio pre-existente para predicción. Omitiendo transformación maestro.")
-            df_clean = pd.read_csv(self.clean_data_path)
-            if self.target_col in df_clean.columns:
-                df_processed = df_clean.drop(columns=[self.target_col])
-            else:
-                df_processed = df_clean
-        else:
-            # 1. Transformar características de entrada usando el pipeline maestro de preprocesamiento
-            df_processed = self.preprocessing_pipeline.transform(X)
-            if self.target_col in df_processed.columns:
-                df_processed = df_processed.drop(columns=[self.target_col])
+        """Predice a partir de características preparadas con el mismo contrato de entrenamiento."""
+        if not hasattr(self, "feature_columns_"):
+            raise ValueError("Ajusta el pipeline antes de predecir.")
+        if not isinstance(X, pd.DataFrame) or X.empty:
+            raise ValueError("Se requiere un DataFrame de características con al menos una fila.")
+        from predict import prepare_features
 
-        # 2. Predecir usando el mejor modelo seleccionado
-        return self.model_pipeline.predict(df_processed)
+        return self.model_pipeline.predict(prepare_features(X, self.feature_columns_))
+
+
+def build_model_pipeline(verbose: bool = config.VERBOSE):
+    return Pipeline([
+        ('Seleccion del Mejor Modelo', BestRegressionModelSelector(
+            metric_criteria=config.METRIC_CRITERIA,
+            test_size=config.TEST_SIZE,
+            random_state=config.RANDOM_STATE,
+            log_filepath=DEFAULT_LOG_PATH,
+            verbose_console=verbose,
+        )),
+    ])
 
 
 def build_pipelines(datasets: dict, verbose: bool = config.VERBOSE):
@@ -1454,9 +1459,7 @@ def build_pipelines(datasets: dict, verbose: bool = config.VERBOSE):
     ])
 
     # Pipeline intermedio de modelado que aplica la selección automática
-    pipeline_modelado = Pipeline([
-        ('Seleccion del Mejor Modelo', BestRegressionModelSelector(metric_criteria=config.METRIC_CRITERIA, test_size=config.TEST_SIZE, random_state=config.RANDOM_STATE, log_filepath=DEFAULT_LOG_PATH, verbose_console=verbose))
-    ])
+    pipeline_modelado = build_model_pipeline(verbose)
 
     # Pipeline Maestro integrado con el modelo predictivo final
     pipeline_maestro = Pipeline([

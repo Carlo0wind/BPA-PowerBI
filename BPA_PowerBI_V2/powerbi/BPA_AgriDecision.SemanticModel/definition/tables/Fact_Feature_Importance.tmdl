@@ -48,7 +48,7 @@ table Fact_Feature_Importance
 		mode: import
 		source =
 				let
-					Origen = Csv.Document(File.Contents(pRutaProyecto & "\outputs\feature_importance.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Origen = Csv.Document(File.Contents(pRutaProyecto & "\Outputs\feature_importance.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
 					Tipos = Table.TransformColumnTypes(Encabezados, {
 						{"Fecha_Ejecucion", type datetime},
@@ -59,4 +59,6 @@ table Fact_Feature_Importance
 					}, "en-US")
 				in
 					Tipos
+
+	annotation PBI_ResultType = Table
 

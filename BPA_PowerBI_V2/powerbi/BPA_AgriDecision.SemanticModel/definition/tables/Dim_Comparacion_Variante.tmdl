@@ -1,15 +1,19 @@
 table Dim_Comparacion_Variante
+	lineageTag: e340e42f-e2c5-41dd-a8ab-9f32b3fdd790
 
 	column Variante
 		dataType: string
+		lineageTag: 462a5523-3c0c-4bc7-9059-2cf8ccbb1d6c
 		summarizeBy: none
 		sourceColumn: Variante
 
 	column Familia
 		dataType: string
+		lineageTag: 4bd906f4-d875-4d00-a592-e1f06059c836
 		summarizeBy: none
 		sourceColumn: Familia
 
 	partition Dim_Comparacion_Variante = m
 		mode: import
 		source = Table.Distinct(Table.SelectColumns(Fact_Comparacion, {"Variante", "Familia"}))
+

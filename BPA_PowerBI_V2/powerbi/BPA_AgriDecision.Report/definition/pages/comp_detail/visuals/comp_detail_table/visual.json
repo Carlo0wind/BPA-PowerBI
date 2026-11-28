@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "comp_detail_table",
   "position": {
     "x": 640,
@@ -38,12 +38,12 @@
                       "Entity": "Fact_Comparacion"
                     }
                   },
-                  "Property": "Etiqueta"
+                  "Property": "Modelo"
                 }
               },
-              "queryRef": "Fact_Comparacion.Etiqueta",
-              "nativeQueryRef": "Etiqueta",
-              "displayName": "Modelo | target | versión"
+              "queryRef": "Fact_Comparacion.Modelo",
+              "nativeQueryRef": "Modelo",
+              "displayName": "Nombre en el notebook"
             },
             {
               "field": {

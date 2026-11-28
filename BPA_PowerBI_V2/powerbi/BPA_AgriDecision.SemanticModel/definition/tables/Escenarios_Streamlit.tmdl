@@ -1,0 +1,199 @@
+table Escenarios_Streamlit
+	lineageTag: 21c3f214-6682-469c-97d3-aad7f5b96526
+
+	column scenario_id
+		dataType: string
+		lineageTag: 42827cc6-0613-4962-bba5-cf74c8783233
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+	column comparison_id
+		dataType: string
+		lineageTag: f2541fbe-b0da-4476-a0b2-6c80b31a52d5
+		summarizeBy: none
+		sourceColumn: comparison_id
+
+	column baseline_scenario_id
+		dataType: string
+		lineageTag: 90822fe0-3804-4eff-a647-88522e0d12b0
+		summarizeBy: none
+		sourceColumn: baseline_scenario_id
+
+	column created_at
+		dataType: string
+		lineageTag: db54efae-6a09-4b48-9128-16dc3a6e1a8b
+		summarizeBy: none
+		sourceColumn: created_at
+
+	column scenario_name
+		dataType: string
+		lineageTag: e2adf289-7539-4061-977c-136dc043e47d
+		summarizeBy: none
+		sourceColumn: scenario_name
+
+	column scenario_type
+		dataType: string
+		lineageTag: 0e8f7176-fe3d-4857-8567-a1820e18c609
+		summarizeBy: none
+		sourceColumn: scenario_type
+
+	column country
+		dataType: string
+		lineageTag: 51ef81a9-1c3c-46d8-98e2-f67aecda13c9
+		summarizeBy: none
+		sourceColumn: country
+
+	column year
+		dataType: int64
+		lineageTag: 852f5f09-8952-47d0-b096-fcf87bac00ba
+		summarizeBy: none
+		sourceColumn: year
+
+	column crop_group
+		dataType: string
+		lineageTag: dc222f80-70b2-43f0-afe1-ace40f51ec0f
+		summarizeBy: none
+		sourceColumn: crop_group
+
+	column crop
+		dataType: string
+		lineageTag: 0b55ed5a-8510-40d3-9b2d-b07efe1ad004
+		summarizeBy: none
+		sourceColumn: crop
+
+	column source_record_id
+		dataType: string
+		lineageTag: 9ad29d17-6944-4d19-b148-cdce92b381a6
+		summarizeBy: none
+		sourceColumn: source_record_id
+
+	column predicted_production_t
+		dataType: double
+		lineageTag: 6812ad8b-3730-4e65-ac9d-e9521f61a2b4
+		summarizeBy: none
+		sourceColumn: predicted_production_t
+
+	column baseline_predicted_t
+		dataType: double
+		lineageTag: 96dad365-813b-4d1b-9875-d2e4f6fd35b2
+		summarizeBy: none
+		sourceColumn: baseline_predicted_t
+
+	column observed_production_t
+		dataType: double
+		lineageTag: 78eb4c28-fd8b-4388-9cd3-1afa8c51fe78
+		summarizeBy: none
+		sourceColumn: observed_production_t
+
+	column delta_t
+		dataType: double
+		lineageTag: fb9b0a09-fc09-4295-a7e8-0385e6812227
+		summarizeBy: none
+		sourceColumn: delta_t
+
+	column delta_pct
+		dataType: double
+		lineageTag: d91faac2-07b5-40fb-92f8-3c664ce4662b
+		summarizeBy: none
+		sourceColumn: delta_pct
+
+	column model_version
+		dataType: string
+		lineageTag: fcf699f2-7efa-4206-96bd-9266def8f085
+		summarizeBy: none
+		sourceColumn: model_version
+
+	column input_origin
+		dataType: string
+		lineageTag: d7d155d1-0f36-434f-bc33-4368673ee973
+		summarizeBy: none
+		sourceColumn: input_origin
+
+	column warning_flags
+		dataType: string
+		lineageTag: 15e54814-1f4d-455c-baf3-27e887b77e13
+		summarizeBy: none
+		sourceColumn: warning_flags
+
+	column 'Area Cosechada (ha)'
+		dataType: double
+		lineageTag: a14e1d51-fb31-4ded-adde-f90b16d6c7d2
+		summarizeBy: none
+		sourceColumn: Area Cosechada (ha)
+
+	column 'Diammonium phosphate (DAP)'
+		dataType: double
+		lineageTag: df690879-a29c-4378-9ae8-aa112bd7b5e3
+		summarizeBy: none
+		sourceColumn: Diammonium phosphate (DAP)
+
+	column Urea
+		dataType: double
+		lineageTag: c2d911d1-0e7a-4843-8602-4a98b964af43
+		summarizeBy: none
+		sourceColumn: Urea
+
+	column 'Ammonium sulphate'
+		dataType: double
+		lineageTag: f318105f-8a7f-4679-9eb7-f3bd2925c81d
+		summarizeBy: none
+		sourceColumn: Ammonium sulphate
+
+	column 'Monoammonium phosphate (MAP)'
+		dataType: double
+		lineageTag: 34699aab-7da0-4c2e-abc2-4de63d398639
+		summarizeBy: none
+		sourceColumn: Monoammonium phosphate (MAP)
+
+	column 'Ammonium nitrate (AN)'
+		dataType: double
+		lineageTag: 4feb8bc0-f9ec-4ce4-b01d-b6892da4d6b2
+		summarizeBy: none
+		sourceColumn: Ammonium nitrate (AN)
+
+	column 'Potassium chloride (muriate of potash) (MOP)'
+		dataType: double
+		lineageTag: b092002a-6880-47c4-91b0-c64ba73c24ac
+		summarizeBy: none
+		sourceColumn: Potassium chloride (muriate of potash) (MOP)
+
+	column Herbicides
+		dataType: double
+		lineageTag: 2898b59e-ad45-4b03-94ef-76eac153b279
+		summarizeBy: none
+		sourceColumn: Herbicides
+
+	column Insecticides
+		dataType: double
+		lineageTag: bd34dc5e-c3cd-49f4-b4f5-1c098f21bb53
+		summarizeBy: none
+		sourceColumn: Insecticides
+
+	column 'Potassium sulphate (sulphate of potash) (SOP)'
+		dataType: double
+		lineageTag: 8f09bb94-b620-44be-99b3-20397a96dfe7
+		summarizeBy: none
+		sourceColumn: Potassium sulphate (sulphate of potash) (SOP)
+
+	column 'Fungicides and Bactericides'
+		dataType: double
+		lineageTag: 4c396a1c-0426-45d4-9de3-520ff1adc2b1
+		summarizeBy: none
+		sourceColumn: Fungicides and Bactericides
+
+	column 'Superphosphates above 35%'
+		dataType: double
+		lineageTag: 77a4fffa-692d-4522-a630-d6745c666d5d
+		summarizeBy: none
+		sourceColumn: Superphosphates above 35%
+
+	partition Escenarios_Streamlit = m
+		mode: import
+		source =
+				let
+					Archivo = Csv.Document(File.Contents(pRutaProyecto & "\data\exports\scenarios.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Cabecera = Table.PromoteHeaders(Archivo, [PromoteAllScalars=true]),
+					Tipos = Table.TransformColumnTypes(Cabecera, {{"scenario_id", type text}, {"comparison_id", type text}, {"baseline_scenario_id", type text}, {"created_at", type text}, {"scenario_name", type text}, {"scenario_type", type text}, {"country", type text}, {"year", Int64.Type}, {"crop_group", type text}, {"crop", type text}, {"source_record_id", type text}, {"predicted_production_t", type number}, {"baseline_predicted_t", type number}, {"observed_production_t", type number}, {"delta_t", type number}, {"delta_pct", type number}, {"model_version", type text}, {"input_origin", type text}, {"warning_flags", type text}, {"Area Cosechada (ha)", type number}, {"Diammonium phosphate (DAP)", type number}, {"Urea", type number}, {"Ammonium sulphate", type number}, {"Monoammonium phosphate (MAP)", type number}, {"Ammonium nitrate (AN)", type number}, {"Potassium chloride (muriate of potash) (MOP)", type number}, {"Herbicides", type number}, {"Insecticides", type number}, {"Potassium sulphate (sulphate of potash) (SOP)", type number}, {"Fungicides and Bactericides", type number}, {"Superphosphates above 35%", type number}}, "en-US")
+				in
+					Tipos
+

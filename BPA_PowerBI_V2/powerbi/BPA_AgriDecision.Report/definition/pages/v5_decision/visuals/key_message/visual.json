@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "key_message",
   "position": {
     "x": 112,
-    "y": 596,
+    "y": 613,
     "z": 19000,
-    "height": 96,
-    "width": 832,
+    "height": 77,
+    "width": 1148,
     "tabOrder": 19000
   },
   "visual": {
@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "MENSAJE CLAVE",
+                    "value": "La estimación orienta la planificación. Valida el volumen antes de reservar recursos.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "8.5pt",
-                      "fontWeight": "bold",
-                      "color": "#B3CEB5"
+                      "fontSize": "14pt",
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
                     }
                   }
                 ],
@@ -33,26 +33,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Decisión: aprobar el piloto en Brasil y México; el simulador queda en espera.",
-                    "textStyle": {
-                      "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
-                      "fontSize": "15pt",
-                      "fontWeight": "bold",
-                      "color": "#FFFFFF"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Ampliar a los mercados andinos solo después de validar con años futuros.",
+                    "value": "Los cambios de área e insumos son supuestos de escenarios históricos. No son pronósticos.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "10pt",
-                      "fontWeight": "normal",
-                      "color": "#DCE8E1"
+                      "color": "#DCE8E1",
+                      "fontWeight": "normal"
                     }
                   }
                 ],

@@ -40,3 +40,4 @@ table Exec_EDA_Grupo
 	partition Exec_EDA_Grupo = calculated
 		mode: import
 		source = DATATABLE ( "Agrupacion", STRING, "Orden", INTEGER, "Registros", INTEGER, { { "Frutas", 1, 3139 }, { "Hortalizas", 2, 2353 }, { "Otros", 3, 1665 }, { "Cereales", 4, 979 }, { "Oleaginosas", 5, 621 }, { "Legumbres", 6, 588 }, { "Frutos secos", 7, 552 }, { "Tabaco", 8, 138 }, { "Caucho natural", 9, 81 }, { "Fibras textiles", 10, 69 } } )
+

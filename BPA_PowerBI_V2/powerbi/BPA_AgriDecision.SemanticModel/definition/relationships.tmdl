@@ -38,7 +38,6 @@ relationship 95a05af5-4437-5564-982b-ab02b0aa94e7
 	fromColumn: Fact_Feature_Importance.Fecha_Ejecucion
 	toColumn: Dim_Ejecucion.Fecha_Ejecucion
 
-
 relationship Comparacion_Variante
 	fromColumn: Fact_Comparacion.Variante
 	toColumn: Dim_Comparacion_Variante.Variante
@@ -46,3 +45,16 @@ relationship Comparacion_Variante
 relationship Comparacion_Target
 	fromColumn: Fact_Comparacion.Target
 	toColumn: Dim_Comparacion_Target.Target
+
+relationship Escenario_Pais
+	fromColumn: Fact_Escenarios.Pais
+	toColumn: Dim_Pais.Pais
+
+relationship Escenario_Cultivo
+	fromColumn: Fact_Escenarios.Cultivo
+	toColumn: Dim_Cultivo.Cultivo
+
+relationship Escenario_Anio
+	fromColumn: Fact_Escenarios.Anio
+	toColumn: Dim_Anio.Anio
+

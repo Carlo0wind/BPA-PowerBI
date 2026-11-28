@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Dim_Comparacion_Variante.Familia",
-              "nativeQueryRef": "Familia"
+              "nativeQueryRef": "Familia",
+              "active": true
             }
           ]
         }
@@ -82,6 +83,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },

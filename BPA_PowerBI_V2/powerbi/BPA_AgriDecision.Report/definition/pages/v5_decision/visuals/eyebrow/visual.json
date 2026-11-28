@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "eyebrow",
   "position": {
     "x": 112,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "06  ·  DECISIÓN",
+                    "value": "DECISIÓN",
                     "textStyle": {
                       "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
                       "fontSize": "8.5pt",

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "comp_r2_valid",
   "position": {
-    "x": 724,
-    "y": 170,
+    "x": 730,
+    "y": 194,
     "z": 500,
-    "height": 206,
-    "width": 536,
+    "height": 174,
+    "width": 530,
     "tabOrder": 500
   },
   "visual": {
@@ -225,7 +225,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#32845B'"
+                      "Value": "'#64776E'"
                     }
                   }
                 }
@@ -243,7 +243,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2B5B84'"
+                      "Value": "'#B3BFB8'"
                     }
                   }
                 }
@@ -252,68 +252,6 @@
           },
           "selector": {
             "metadata": "Fact_Comparacion.Comp R2 Optimizado"
-          }
-        }
-      ],
-      "xAxisReferenceLine": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "0.8D"
-                }
-              }
-            },
-            "displayName": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Meta 0.80'"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9A441'"
-                    }
-                  }
-                }
-              }
-            },
-            "style": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
-            "dataLabelShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "dataLabelText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Name'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "comp_goal"
           }
         }
       ]
@@ -473,7 +411,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Los 6 válidos: el Árbol de Decisión base tiene el mayor R²'"
+                  "Value": "'¿Qué cambió con la optimización?'"
                 }
               }
             },
@@ -525,7 +463,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'R² en hold-out · mayor es mejor · meta del proyecto 0.80'"
+                  "Value": "'R² en la misma partición · ΔRMSE en el tooltip'"
                 }
               }
             },

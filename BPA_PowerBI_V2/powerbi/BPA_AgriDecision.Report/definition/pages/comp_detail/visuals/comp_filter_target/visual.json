@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Dim_Comparacion_Target.Target",
-              "nativeQueryRef": "Target"
+              "nativeQueryRef": "Target",
+              "active": true
             }
           ]
         }

@@ -166,6 +166,26 @@ cultureInfo es-ES
 			            "State": "Generated",
 			            "Weight": 0.675
 			          }
+			        },
+			        {
+			          "Producción (t)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "PRODUCCIÓN OBSERVADA (t)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -327,6 +347,16 @@ cultureInfo es-ES
 			          "ha)": {
 			            "State": "Generated",
 			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "RENDIMIENTO (t/ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -521,6 +551,16 @@ cultureInfo es-ES
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "ÁREA COSECHADA (ha)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -846,6 +886,16 @@ cultureInfo es-ES
 			          "grupo": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Agrupación agrícola": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -867,6 +917,16 @@ cultureInfo es-ES
 			          "country": {
 			            "State": "Generated",
 			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "País": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ],
@@ -3415,16 +3475,6 @@ cultureInfo es-ES
 			            },
 			            "Weight": 0.748
 			          }
-			        },
-			        {
-			          "CAMBIO VS. AÑO ANTERIOR": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4185,19 +4235,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Pais"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Pais": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "exec_pais.participacion_pais_": {
 			      "Definition": {
@@ -4206,19 +4244,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Participacion Pais %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Participacion Pais %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "exec_pais.volatilidad_pais_": {
 			      "Definition": {
@@ -4227,19 +4253,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Volatilidad Pais %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Volatilidad Pais %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "exec_pais.error_prediccion_pais_": {
 			      "Definition": {
@@ -4248,19 +4262,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Error Prediccion Pais %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Error Prediccion Pais %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "exec_cultivo.cultivo": {
 			      "Definition": {
@@ -4269,19 +4271,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Cultivo"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Cultivo": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "exec_cultivo.participacion_cultivo_": {
 			      "Definition": {
@@ -4290,19 +4280,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Participacion Cultivo %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Participación": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "tabla_medidas.produccion_real_mt": {
 			      "Definition": {
@@ -4314,17 +4292,7 @@ cultureInfo es-ES
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Producción (Mt)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
-			        {
-			          "Real": {
+			          "Producción observada (Mt)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -4342,19 +4310,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Alza Anual %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Sube": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "tabla_medidas.caida_anual_": {
 			      "Definition": {
@@ -4363,19 +4319,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Caida Anual %"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Baja": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "tabla_medidas.produccion_predicha_mt": {
 			      "Definition": {
@@ -4384,19 +4328,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Produccion Predicha (Mt)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Predicho": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "exec_factor_peso.factor": {
 			      "Definition": {
@@ -4405,19 +4337,7 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Factor"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Factor": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "exec_factor_peso.peso_factor_": {
 			      "Definition": {
@@ -4426,10 +4346,64 @@ cultureInfo es-ES
 			          "ConceptualProperty": "Peso Factor %"
 			        }
 			      },
+			      "State": "Generated"
+			    },
+			    "exec_factor_relacion.factor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Exec_Factor_Relacion",
+			          "ConceptualProperty": "Factor"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "exec_factor_relacion.relacion_produccion": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Exec_Factor_Relacion",
+			          "ConceptualProperty": "Relacion Produccion"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "exec_escenario.escenario": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Exec_Escenario",
+			          "ConceptualProperty": "Escenario"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "exec_escenario.escenario_sube_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Exec_Escenario",
+			          "ConceptualProperty": "Escenario Sube %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "exec_escenario.escenario_baja_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Exec_Escenario",
+			          "ConceptualProperty": "Escenario Baja %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "tabla_medidas.participacion_produccion_pais_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Tabla_Medidas",
+			          "ConceptualProperty": "Participacion Produccion Pais %"
+			        }
+			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Peso Factor %": {
+			          "% del volumen": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -4440,11 +4414,32 @@ cultureInfo es-ES
 			        }
 			      ]
 			    },
-			    "exec_factor_relacion.factor": {
+			    "tabla_medidas.variacion_ultimo_anio_": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "Exec_Factor_Relacion",
-			          "ConceptualProperty": "Factor"
+			          "ConceptualEntity": "Tabla_Medidas",
+			          "ConceptualProperty": "Variacion Ultimo Anio %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "VARIACIÓN DEL ÚLTIMO AÑO": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_correlacion.variable": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Correlacion",
+			          "ConceptualProperty": "Variable"
 			        }
 			      },
 			      "State": "Generated",
@@ -4461,17 +4456,17 @@ cultureInfo es-ES
 			        }
 			      ]
 			    },
-			    "exec_factor_relacion.relacion_produccion": {
+			    "fact_correlacion.rho_spearman": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "Exec_Factor_Relacion",
-			          "ConceptualProperty": "Relacion Produccion"
+			          "ConceptualEntity": "Fact_Correlacion",
+			          "ConceptualProperty": "Rho Spearman"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Relacion Produccion": {
+			          "ρ de Spearman": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -4482,10 +4477,408 @@ cultureInfo es-ES
 			        }
 			      ]
 			    },
-			    "exec_escenario.escenario": {
+			    "dim_comparacion_variante.familia": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "Exec_Escenario",
+			          "ConceptualEntity": "Dim_Comparacion_Variante",
+			          "ConceptualProperty": "Familia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Familia": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_r2_base": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp R2 Base"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Base": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_r2_optimizado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp R2 Optimizado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Optimizado": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.experimento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Experimento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "#": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.etiqueta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Etiqueta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Modelo · objetivo · versión": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_r2_texto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp R2 Texto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "R²": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "R² HOLD-OUT": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_rmse_texto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp RMSE Texto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "RMSE (Mt¹)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "RMSE": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_estado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp Estado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Estado": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_ganador_modelo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp Ganador Modelo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "MODELO ELEGIDO": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_ganador_r2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp Ganador R2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "R² EN VALIDACIÓN": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_ganador_rmse_mt": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp Ganador RMSE Mt"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "RMSE EN VALIDACIÓN (Mt)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_experimentos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp Experimentos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "VARIANTES CON MÉTRICAS": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.modelo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Modelo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nombre en el notebook": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.parametros": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Parametros"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Parámetros": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_comparacion.comp_detalle": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Comparacion",
+			          "ConceptualProperty": "Comp Detalle"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CONFIGURACIONES Y PARÁMETROS": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_validacion.punto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Validacion",
+			          "ConceptualProperty": "Punto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Observación": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_validacion.validacion_real_t": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Validacion",
+			          "ConceptualProperty": "Validacion Real (t)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Real (t)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_validacion.validacion_estimada_t": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Validacion",
+			          "ConceptualProperty": "Validacion Estimada (t)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Estimada (t)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_escenarios.escenario": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Escenarios",
 			          "ConceptualProperty": "Escenario"
 			        }
 			      },
@@ -4503,17 +4896,17 @@ cultureInfo es-ES
 			        }
 			      ]
 			    },
-			    "exec_escenario.escenario_sube_": {
+			    "fact_escenarios.escenario_produccion_t": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "Exec_Escenario",
-			          "ConceptualProperty": "Escenario Sube %"
+			          "ConceptualEntity": "Fact_Escenarios",
+			          "ConceptualProperty": "Escenario Produccion (t)"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Sube": {
+			          "Estimación (t)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -4524,17 +4917,100 @@ cultureInfo es-ES
 			        }
 			      ]
 			    },
-			    "exec_escenario.escenario_baja_": {
+			    "fact_escenarios.escenario_base_t": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "Exec_Escenario",
-			          "ConceptualProperty": "Escenario Baja %"
+			          "ConceptualEntity": "Fact_Escenarios",
+			          "ConceptualProperty": "Escenario Base (t)"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Baja": {
+			          "VOLUMEN BASE ESTIMADO (t)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Estimación base (t)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_escenarios.escenario_real_campana_t": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Escenarios",
+			          "ConceptualProperty": "Escenario Real Campana (t)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "VOLUMEN DE REFERENCIA (t)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Real (t)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_escenarios.escenario_diferencia_base_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Escenarios",
+			          "ConceptualProperty": "Escenario Diferencia Base %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DIFERENCIA BASE VS. REAL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_escenarios.escenario_wape_validacion_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Fact_Escenarios",
+			          "ConceptualProperty": "Escenario WAPE Validacion %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WAPE DE VALIDACIÓN": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

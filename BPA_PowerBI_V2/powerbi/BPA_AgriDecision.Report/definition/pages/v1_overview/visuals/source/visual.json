@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "source",
   "position": {
     "x": 112,
-    "y": 698,
+    "y": 700,
     "z": 24000,
-    "height": 18,
+    "height": 16,
     "width": 1148,
     "tabOrder": 24000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fuente: FAOSTAT procesado · 6 países · 2002–2024.",
+                    "value": "Fuentes: histórico agrícola depurado y correlaciones de la fase EDA de Notebook V2",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "7.5pt",

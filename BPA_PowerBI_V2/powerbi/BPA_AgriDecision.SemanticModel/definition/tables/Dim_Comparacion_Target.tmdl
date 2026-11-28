@@ -1,10 +1,13 @@
 table Dim_Comparacion_Target
+	lineageTag: 0f9e3c54-1f23-4606-b711-ee94bda5dd96
 
 	column Target
 		dataType: string
+		lineageTag: e6bca079-4ece-4364-965e-781db51ec461
 		summarizeBy: none
 		sourceColumn: Target
 
 	partition Dim_Comparacion_Target = m
 		mode: import
 		source = #table(type table [Target = text], { {"Original"}, {"Log"}, {"Raíz"}, {"Yeo-Johnson"} })
+

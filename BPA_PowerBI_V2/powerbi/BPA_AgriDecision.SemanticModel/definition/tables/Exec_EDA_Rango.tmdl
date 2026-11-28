@@ -40,3 +40,4 @@ table Exec_EDA_Rango
 	partition Exec_EDA_Rango = calculated
 		mode: import
 		source = DATATABLE ( "Rango", STRING, "Orden", INTEGER, "Registros", INTEGER, { { "<10 t", 1, 87 }, { "10–100 t", 2, 217 }, { "100 t–1 kt", 3, 518 }, { "1–10 kt", 4, 1754 }, { "10–100 kt", 5, 2671 }, { "100 kt–1 Mt", 6, 2895 }, { "1–10 Mt", 7, 1625 }, { "10–100 Mt", 8, 349 }, { "100 Mt–1 Gt", 9, 69 } } )
+
