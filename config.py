@@ -1,4 +1,5 @@
 """Configuración central del proyecto (rutas relativas, parámetros y nombres de archivos)."""
+
 import os
 from pathlib import Path
 
@@ -6,7 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent
 
 # Los CSV de origen viven en la raíz del proyecto; se puede sobreescribir con BPA_DATA_DIR.
 DATA_DIR = Path(os.environ.get("BPA_DATA_DIR", BASE_DIR))
-OUTPUTS_DIR = BASE_DIR / "outputs"
+OUTPUTS_DIR = BASE_DIR / "Outputs"
 MODELS_DIR = BASE_DIR / "models"
 LOGS_DIR = BASE_DIR / "Logs"
 PLOTS_DIR = LOGS_DIR / "Plots"
@@ -25,7 +26,7 @@ LOG_PATH = str(LOGS_DIR / "pipeline_run_log.txt")
 IMG_DIR = str(PLOTS_DIR)
 
 # Datasets intermedios generados por el pipeline (nombre sin extensión, como en el notebook)
-CLEAN_DATASET = "df_consolidado_limpiado"      # identificadores (Pais, Year, Cultivo, Agrupacion) + target real
+CLEAN_DATASET = "df_consolidado_limpiado"  # identificadores (Pais, Year, Cultivo, Agrupacion) + target real
 REGRESSION_DATASET = "df_consolidado_regresion"  # features finales + target
 
 # Entregables
